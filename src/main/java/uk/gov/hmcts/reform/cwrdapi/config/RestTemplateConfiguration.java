@@ -1,38 +1,24 @@
 package uk.gov.hmcts.reform.cwrdapi.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.web.client.RestOperations;
 import org.springframework.web.client.RestTemplate;
+import tools.jackson.databind.json.JsonMapper;
 
 @Configuration
 public class RestTemplateConfiguration {
 
     @Bean
-    public RestOperations restOperations(
-        ObjectMapper objectMapper
-    ) {
-        return restTemplate(objectMapper);
+    public RestOperations restOperations(JsonMapper jsonMapper) {
+        return restTemplate(jsonMapper);
     }
 
     @Bean
-    public RestTemplate restTemplate(
-        ObjectMapper objectMapper
-    ) {
+    public RestTemplate restTemplate(JsonMapper jsonMapper) {
         RestTemplate restTemplate = new RestTemplate();
-        restTemplate
-            .getMessageConverters()
-            .add(0, mappingJackson2HttpMessageConverter(objectMapper));
-
+        restTemplate.getMessageConverters().add(0, new JacksonJsonHttpMessageConverter(jsonMapper));
         return restTemplate;
-    }
-
-    @Bean
-    public MappingJackson2HttpMessageConverter mappingJackson2HttpMessageConverter(
-        ObjectMapper objectMapper
-    ) {
-        return new MappingJackson2HttpMessageConverter(objectMapper);
     }
 }

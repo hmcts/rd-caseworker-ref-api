@@ -62,11 +62,7 @@ class CaseWorkerRefControllerTest {
                 .caseWorkerRegistrationResponse("Case Worker Profiles Created.")
                 .caseWorkerIds(Collections.emptyList())
                 .build();
-        responseEntity = new ResponseEntity<>(
-                cwResponse,
-                null,
-                HttpStatus.OK
-        );
+        responseEntity = ResponseEntity.status(HttpStatus.OK).body(cwResponse);
         Set<String> roles = new HashSet<>();
         roles.add("tribunal_case_worker");
 

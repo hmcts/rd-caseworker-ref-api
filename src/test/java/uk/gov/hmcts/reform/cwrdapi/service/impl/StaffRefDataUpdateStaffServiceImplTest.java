@@ -1,7 +1,5 @@
 package uk.gov.hmcts.reform.cwrdapi.service.impl;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import feign.Request;
 import feign.Response;
 import org.apache.commons.lang3.StringUtils;
@@ -14,12 +12,14 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
+import tools.jackson.databind.json.JsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.AttributeResponse;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.Role;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.RoleAdditionResponse;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.RoleDeletionResponse;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.UserProfileResponse;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.UserProfileRolesResponse;
+import uk.gov.hmcts.reform.cwrdapi.config.ApplicationJsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.controllers.advice.InvalidRequestException;
 import uk.gov.hmcts.reform.cwrdapi.controllers.advice.StaffReferenceException;
 import uk.gov.hmcts.reform.cwrdapi.controllers.feign.UserProfileFeignClient;
@@ -128,7 +128,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     private Skill skill;
     private CaseWorkerProfile caseWorkerProfile;
 
-    ObjectMapper mapper = new ObjectMapper();
+    JsonMapper mapper = ApplicationJsonMapper.create();
 
     @Mock
     CaseWorkerSkillRepository caseWorkerSkillRepository;
@@ -300,7 +300,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_updateStaffProfile_when_user_exists_in_idam_only() throws JsonProcessingException {
+    void test_updateStaffProfile_when_user_exists_in_idam_only() {
         //a) user exists in idam only - user update request with same email id but different name and role,
         // it should be 404 as user does not exist in SRD
 
@@ -364,7 +364,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
 
 
     @Test
-    void test_updateStaffProfile_user_exists_in_up_and_idam() throws JsonProcessingException {
+    void test_updateStaffProfile_user_exists_in_up_and_idam() {
         //b) use exists in idam and up only - user update request with same email id but different name
         // and role,it should be 404 as user does not exist in SRD
 
@@ -415,7 +415,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_updateStaffProfile_with_changed_values_UpAndIdam_Status_Pending() throws JsonProcessingException {
+    void test_updateStaffProfile_with_changed_values_UpAndIdam_Status_Pending() {
         // Scenario 6: User exists in SRD,UP and IDAM, UP and IDAM Status is PENDING
 
         CaseWorkerProfile caseWorkerProfile = new CaseWorkerProfile();
@@ -468,7 +468,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_updateStaffProfile_with_changed_values_UpAndIdam_Status_Suspended() throws JsonProcessingException {
+    void test_updateStaffProfile_with_changed_values_UpAndIdam_Status_Suspended() {
         // Scenario 7: User exists in SRD,UP and IDAM, UP and IDAM Status is PENDING
 
         CaseWorkerProfile caseWorkerProfile = new CaseWorkerProfile();
@@ -529,8 +529,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_updateStaffProfile_with_suspended_user_when_roles_lookup_returns_404()
-            throws JsonProcessingException {
+    void test_updateStaffProfile_with_suspended_user_when_roles_lookup_returns_404() {
 
         CaseWorkerProfile caseWorkerProfile = new CaseWorkerProfile();
         caseWorkerProfile.setCaseWorkerId("CWID1");
@@ -592,7 +591,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_updateStaffProfile_with_changed_values() throws JsonProcessingException {
+    void test_updateStaffProfile_with_changed_values() {
 
 
         CaseWorkerProfile caseWorkerProfile = new CaseWorkerProfile();
@@ -654,7 +653,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
 
 
     @Test
-    void test_updateStaffProfile_with_changed_values_with_exception() throws JsonProcessingException {
+    void test_updateStaffProfile_with_changed_values_with_exception() {
 
 
         CaseWorkerProfile caseWorkerProfile = new CaseWorkerProfile();
@@ -735,7 +734,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_isUserSuspended_should_return_false() throws JsonProcessingException {
+    void test_isUserSuspended_should_return_false() {
         CaseWorkerProfile dbProfile = new CaseWorkerProfile();
         dbProfile.setCaseWorkerId("CWID1");
         dbProfile.setFirstName("CWFirstName");
@@ -752,7 +751,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_isUserSuspended_should_return_false_with_roles_data() throws JsonProcessingException {
+    void test_isUserSuspended_should_return_false_with_roles_data() {
         CaseWorkerProfile dbProfile = new CaseWorkerProfile();
         dbProfile.setCaseWorkerId("CWID1");
         dbProfile.setFirstName("CWFirstName");
@@ -782,7 +781,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void testSuspendStaffUserProfile() throws JsonProcessingException {
+    void testSuspendStaffUserProfile() {
 
         StaffProfileCreationRequest staffProfileCreationRequest =  getStaffProfileUpdateRequest();
         staffProfileCreationRequest.setSuspended(true);
@@ -831,7 +830,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
 
 
     @Test
-    void test_updateUserRolesInIdam_with_IdamRoles_Idam_Status_Active() throws JsonProcessingException {
+    void test_updateUserRolesInIdam_with_IdamRoles_Idam_Status_Active() {
         CaseWorkerProfile caseWorkerProfile = new CaseWorkerProfile();
         caseWorkerProfile.setCaseWorkerId("CWID1");
         caseWorkerProfile.setFirstName("CWFirstName");
@@ -889,7 +888,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_updateUserRolesInIdam_with_IdamRoles_Idam_Status_InActive() throws JsonProcessingException {
+    void test_updateUserRolesInIdam_with_IdamRoles_Idam_Status_InActive() {
         CaseWorkerProfile caseWorkerProfile = new CaseWorkerProfile();
         caseWorkerProfile.setCaseWorkerId("CWID1");
         caseWorkerProfile.setFirstName("CWFirstName");
@@ -952,7 +951,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_updateUserRolesInIdam_with_IdamRoles_Empty() throws JsonProcessingException {
+    void test_updateUserRolesInIdam_with_IdamRoles_Empty() {
         CaseWorkerProfile caseWorkerProfile = new CaseWorkerProfile();
         caseWorkerProfile.setCaseWorkerId("CWID1");
         caseWorkerProfile.setFirstName("CWFirstName");
@@ -1009,7 +1008,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_updateUserRolesInIdam() throws JsonProcessingException {
+    void test_updateUserRolesInIdam() {
         CaseWorkerProfile dbProfile = new CaseWorkerProfile();
         dbProfile.setCaseWorkerId("CWID1");
         dbProfile.setFirstName("CWFirstName");
@@ -1061,7 +1060,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_updateUserRolesInIdamDataMistmatch() throws JsonProcessingException {
+    void test_updateUserRolesInIdamDataMistmatch() {
         CaseWorkerProfile dbProfile = new CaseWorkerProfile();
         dbProfile.setCaseWorkerId("CWID1");
         dbProfile.setFirstName("CWFirstNameU");
@@ -1114,7 +1113,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_updateUserRolesInIdamDataNoMismatch() throws JsonProcessingException {
+    void test_updateUserRolesInIdamDataNoMismatch() {
         CaseWorkerProfile dbProfile = new CaseWorkerProfile();
         dbProfile.setCaseWorkerId("CWID1");
         dbProfile.setFirstName("CWFirstNameU");
@@ -1158,7 +1157,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
 
 
     @Test
-    void test_updateUserRolesInIdam_with_StaffAdminRoleDelete_Idam_Status_Active() throws JsonProcessingException {
+    void test_updateUserRolesInIdam_with_StaffAdminRoleDelete_Idam_Status_Active() {
 
         UserProfileResponse userProfileResponse = new UserProfileResponse();
         userProfileResponse.setIdamId("12345678");
@@ -1209,7 +1208,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
 
 
     @Test
-    void test_check_staff_profile_for_update() throws JsonProcessingException {
+    void test_check_staff_profile_for_update() {
 
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
                 "1234", staffProfileCreationRequest,STAFF_PROFILE_UPDATE);
@@ -1230,7 +1229,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_processExistingCaseWorkers() throws JsonProcessingException {
+    void test_processExistingCaseWorkers() {
 
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
                 "1234", staffProfileCreationRequest,STAFF_PROFILE_UPDATE);
@@ -1288,7 +1287,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_processExistingCaseWorkerWhenUserSuspendScenarioSupportUnsuspendNegatve() throws JsonProcessingException {
+    void test_processExistingCaseWorkerWhenUserSuspendScenarioSupportUnsuspendNegatve() {
 
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
                 "1234", staffProfileCreationRequest,STAFF_PROFILE_UPDATE);
@@ -1344,7 +1343,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
 
 
     @Test
-    void test_processExistingCaseWorkersWhenUserSuspendToSupportUnsuspendPositive() throws JsonProcessingException {
+    void test_processExistingCaseWorkersWhenUserSuspendToSupportUnsuspendPositive() {
 
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
                 "1234", staffProfileCreationRequest,STAFF_PROFILE_UPDATE);
@@ -1403,7 +1402,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_processExistingCaseWorkersWhenSuspendNotSetInRequestAndUserIsSuspended() throws JsonProcessingException {
+    void test_processExistingCaseWorkersWhenSuspendNotSetInRequestAndUserIsSuspended() {
 
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
                 "1234", staffProfileCreationRequest,STAFF_PROFILE_UPDATE);
@@ -1463,7 +1462,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_processExistingCaseWorkersWhenSuspendNotSetInRequestAndUserIsActive() throws JsonProcessingException {
+    void test_processExistingCaseWorkersWhenSuspendNotSetInRequestAndUserIsActive() {
 
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
                 "1234", staffProfileCreationRequest,STAFF_PROFILE_UPDATE);
@@ -1523,7 +1522,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_PopulateStaffProfile() throws JsonProcessingException {
+    void test_PopulateStaffProfile() {
 
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
                 "1234", staffProfileCreationRequest,STAFF_PROFILE_UPDATE);
@@ -1593,7 +1592,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_PopulateStaffProfile_with_empty_Skills() throws JsonProcessingException {
+    void test_PopulateStaffProfile_with_empty_Skills() {
 
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
                 "1234", staffProfileCreationRequest,STAFF_PROFILE_UPDATE);
@@ -1626,7 +1625,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
 
 
     @Test
-    void test_updateUserProfile() throws JsonProcessingException {
+    void test_updateUserProfile() {
 
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
                 "1234", staffProfileCreationRequest,STAFF_PROFILE_UPDATE);
@@ -1662,7 +1661,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_processExistingCaseWorkers_suspendedUsers() throws JsonProcessingException {
+    void test_processExistingCaseWorkers_suspendedUsers() {
 
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
                 "1234", staffProfileCreationRequest,STAFF_PROFILE_UPDATE);
@@ -1723,7 +1722,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_setNewCaseWorkerProfileFlagFlow1() throws JsonProcessingException {
+    void test_setNewCaseWorkerProfileFlagFlow1() {
         CaseWorkerProfile caseWorkerProfile = new CaseWorkerProfile();
         caseWorkerProfile.setCaseWorkerId("CWID1");
         caseWorkerProfile.setFirstName("CWFirstName");
@@ -1737,7 +1736,7 @@ class StaffRefDataUpdateStaffServiceImplTest {
     }
 
     @Test
-    void test_setNewCaseWorkerProfileFlagFlow2() throws JsonProcessingException {
+    void test_setNewCaseWorkerProfileFlagFlow2() {
         CaseWorkerProfile caseWorkerProfile = null;
 
         staffRefDataServiceImpl.setNewCaseWorkerProfileFlag(caseWorkerProfile);

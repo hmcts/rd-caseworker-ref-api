@@ -1,14 +1,16 @@
 package uk.gov.hmcts.reform.cwrdapi.service.impl;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Value;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
+import uk.gov.hmcts.reform.cwrdapi.config.ApplicationJsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.controllers.request.CaseWorkerLocationRequest;
 import uk.gov.hmcts.reform.cwrdapi.controllers.request.CaseWorkerServicesRequest;
 import uk.gov.hmcts.reform.cwrdapi.controllers.request.SkillsRequest;
@@ -20,6 +22,7 @@ import uk.gov.hmcts.reform.cwrdapi.repository.StaffAuditRepository;
 import uk.gov.hmcts.reform.cwrdapi.util.AuditStatus;
 import uk.gov.hmcts.reform.idam.client.models.UserInfo;
 
+import java.lang.reflect.Field;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -28,6 +31,8 @@ import static java.util.Collections.singletonList;
 import static java.util.Objects.nonNull;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.powermock.api.mockito.PowerMockito.when;
@@ -44,19 +49,27 @@ class StaffProfileAuditServiceImplTest {
     @Mock
     private StaffAuditRepository staffAuditRepository;
 
-    private static ObjectMapper objectMapper = new ObjectMapper();
+    private static JsonMapper objectMapper = ApplicationJsonMapper.create();
 
     @InjectMocks
     StaffProfileAuditServiceImpl staffProfileAuditServiceImpl;
 
+    private JsonMapper originalObjectMapper;
+
     @BeforeEach
-    void setUp() {
+    void setUp() throws Exception {
         MockitoAnnotations.openMocks(this);
+        originalObjectMapper = getStaticObjectMapper();
+    }
+
+    @AfterEach
+    void tearDown() throws Exception {
+        setStaticObjectMapper(originalObjectMapper);
     }
 
     @Test
     @SuppressWarnings("unchecked")
-    void test_SaveStaffAudit() throws JsonProcessingException {
+    void test_SaveStaffAudit() {
         StaffProfileCreationRequest staffProfileCreationRequest = getStaffProfileUpdateRequest();
         UserInfo userInfo = UserInfo.builder()
                             .uid("12345")
@@ -105,7 +118,25 @@ class StaffProfileAuditServiceImplTest {
     }
 
     @Test
-    void test_SaveStaffAudit_for_error_message_less_than_512() throws JsonProcessingException {
+    void test_SaveStaffAudit_swallowsJacksonException() throws Exception {
+        UserInfo userInfo = UserInfo.builder().uid("12345").build();
+        when(jwtGrantedAuthoritiesConverter.getUserInfo()).thenReturn(userInfo);
+
+        JsonMapper failingMapper = mock(JsonMapper.class);
+        when(failingMapper.writeValueAsString(any())).thenThrow(mock(JacksonException.class));
+        setStaticObjectMapper(failingMapper);
+
+        final StaffProfileCreationRequest staffProfileCreationRequest = getStaffProfileUpdateRequest();
+        Assertions.assertThatCode(() ->
+                staffProfileAuditServiceImpl.saveStaffAudit(AuditStatus.FAILURE, "error",
+                        "1234", staffProfileCreationRequest, STAFF_PROFILE_UPDATE))
+                .doesNotThrowAnyException();
+
+        verify(staffAuditRepository, never()).save(any());
+    }
+
+    @Test
+    void test_SaveStaffAudit_for_error_message_less_than_512() {
         StaffProfileCreationRequest staffProfileCreationRequest = getStaffProfileUpdateRequest();
         UserInfo userInfo = UserInfo.builder()
                 .uid("12345")
@@ -140,7 +171,7 @@ class StaffProfileAuditServiceImplTest {
     }
 
     @Test
-    void test_SaveStaffAudit_for_error_message_is_null_2() throws JsonProcessingException {
+    void test_SaveStaffAudit_for_error_message_is_null_2() {
 
         StaffProfileCreationRequest staffProfileCreationRequest = getStaffProfileUpdateRequest();
         UserInfo userInfo = UserInfo.builder()
@@ -182,7 +213,7 @@ class StaffProfileAuditServiceImplTest {
     }
 
     @Test
-    void test_SaveStaffAudit_for_error_message_is_null() throws JsonProcessingException {
+    void test_SaveStaffAudit_for_error_message_is_null() {
 
         StaffProfileCreationRequest staffProfileCreationRequest = getStaffProfileUpdateRequest();
         String testErrorDescription = null;
@@ -196,7 +227,7 @@ class StaffProfileAuditServiceImplTest {
     }
 
     @Test
-    void test_SaveStaffAudit_for_error_message_is_null2() throws JsonProcessingException {
+    void test_SaveStaffAudit_for_error_message_is_null2() {
 
         StaffProfileCreationRequest staffProfileCreationRequest = getStaffProfileUpdateRequest();
         UserInfo userInfo = null;
@@ -210,7 +241,7 @@ class StaffProfileAuditServiceImplTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    void test_SaveStaffAudit_with_empty_userInfo_userid_null() throws JsonProcessingException {
+    void test_SaveStaffAudit_with_empty_userInfo_userid_null() {
 
         UserInfo userInfo = UserInfo.builder().uid(null).build();
 
@@ -219,7 +250,7 @@ class StaffProfileAuditServiceImplTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    void test_SaveStaffAudit_with_empty_userInfo() throws JsonProcessingException {
+    void test_SaveStaffAudit_with_empty_userInfo() {
         StaffProfileCreationRequest staffProfileCreationRequest = getStaffProfileUpdateRequest();
         UserInfo userInfo = null;
 
@@ -253,6 +284,18 @@ class StaffProfileAuditServiceImplTest {
 
 
 
+
+    private static JsonMapper getStaticObjectMapper() throws Exception {
+        Field field = StaffProfileAuditServiceImpl.class.getDeclaredField("objectMapper");
+        field.setAccessible(true);
+        return (JsonMapper) field.get(null);
+    }
+
+    private static void setStaticObjectMapper(JsonMapper mapper) throws Exception {
+        Field field = StaffProfileAuditServiceImpl.class.getDeclaredField("objectMapper");
+        field.setAccessible(true);
+        field.set(null, mapper);
+    }
 
     private StaffProfileCreationRequest getStaffProfileUpdateRequest() {
 

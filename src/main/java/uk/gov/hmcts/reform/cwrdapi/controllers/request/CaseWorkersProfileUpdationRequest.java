@@ -2,13 +2,15 @@ package uk.gov.hmcts.reform.cwrdapi.controllers.request;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
+import tools.jackson.databind.annotation.JsonDeserialize;
 import uk.gov.hmcts.reform.cwrdapi.config.TrimStringFields;
 import uk.gov.hmcts.reform.cwrdapi.util.CaseWorkerConstants;
 import uk.gov.hmcts.reform.cwrdapi.util.ValidateCaseWorkerProfile;
@@ -24,6 +26,8 @@ import static uk.gov.hmcts.reform.cwrdapi.util.CaseWorkerConstants.SUSPENDED_FLA
 
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Builder(builderMethodName = "caseWorkersProfileUpdationRequest")
 @ValidateCaseWorkerProfile
 public class CaseWorkersProfileUpdationRequest {
