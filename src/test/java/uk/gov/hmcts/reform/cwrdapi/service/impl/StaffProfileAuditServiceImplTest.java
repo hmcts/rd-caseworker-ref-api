@@ -1,7 +1,6 @@
 package uk.gov.hmcts.reform.cwrdapi.service.impl;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -9,6 +8,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Value;
+import tools.jackson.databind.json.JsonMapper;
+import uk.gov.hmcts.reform.cwrdapi.config.ApplicationJsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.controllers.request.CaseWorkerLocationRequest;
 import uk.gov.hmcts.reform.cwrdapi.controllers.request.CaseWorkerServicesRequest;
 import uk.gov.hmcts.reform.cwrdapi.controllers.request.SkillsRequest;
@@ -44,7 +45,7 @@ class StaffProfileAuditServiceImplTest {
     @Mock
     private StaffAuditRepository staffAuditRepository;
 
-    private static ObjectMapper objectMapper = new ObjectMapper();
+    private static JsonMapper objectMapper = ApplicationJsonMapper.create();
 
     @InjectMocks
     StaffProfileAuditServiceImpl staffProfileAuditServiceImpl;

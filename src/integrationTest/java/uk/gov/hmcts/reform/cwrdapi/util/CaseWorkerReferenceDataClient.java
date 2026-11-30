@@ -1,7 +1,6 @@
 package uk.gov.hmcts.reform.cwrdapi.util;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.ImmutableList;
 import com.nimbusds.jwt.JWT;
 import com.nimbusds.jwt.JWTParser;
@@ -25,6 +24,7 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.client.RestTemplate;
+import tools.jackson.databind.json.JsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.ServiceRoleMapping;
 import uk.gov.hmcts.reform.cwrdapi.config.TestApplicationServer;
 import uk.gov.hmcts.reform.cwrdapi.controllers.advice.ErrorResponse;
@@ -77,7 +77,7 @@ public class CaseWorkerReferenceDataClient {
     private static final String CASEWORKER_REF_API = "rd_caseworker_ref_api";
     private static String JWT_TOKEN = null;
     @Autowired
-    private ObjectMapper objectMapper;
+    private JsonMapper objectMapper;
     @Autowired
     private RestTemplate restTemplate;
     private String baseUrl;
@@ -168,7 +168,7 @@ public class CaseWorkerReferenceDataClient {
                     clasz
             );
         } catch (HttpStatusCodeException ex) {
-            return ResponseEntity.status(ex.getRawStatusCode()).body(ex.getResponseBodyAsString());
+            return ResponseEntity.status(ex.getStatusCode().value()).body(ex.getResponseBodyAsString());
         }
         return responseEntity;
     }
@@ -215,7 +215,7 @@ public class CaseWorkerReferenceDataClient {
 
         } catch (RestClientResponseException ex) {
             HashMap<String, Object> statusAndBody = new HashMap<>(2);
-            statusAndBody.put("http_status", String.valueOf(ex.getRawStatusCode()));
+            statusAndBody.put("http_status", String.valueOf(ex.getStatusCode().value()));
             statusAndBody.put("response_body", ex.getResponseBodyAsString());
             return statusAndBody;
         }
@@ -252,7 +252,7 @@ public class CaseWorkerReferenceDataClient {
 
         } catch (RestClientResponseException ex) {
             HashMap<String, Object> statusAndBody = new HashMap<>(2);
-            statusAndBody.put("http_status", String.valueOf(ex.getRawStatusCode()));
+            statusAndBody.put("http_status", String.valueOf(ex.getStatusCode().value()));
             statusAndBody.put("response_body", ex.getResponseBodyAsString());
             return statusAndBody;
         }
@@ -350,7 +350,7 @@ public class CaseWorkerReferenceDataClient {
 
         } catch (RestClientResponseException ex) {
             HashMap<String, Object> statusAndBody = new HashMap<>(2);
-            statusAndBody.put("http_status", String.valueOf(ex.getRawStatusCode()));
+            statusAndBody.put("http_status", String.valueOf(ex.getStatusCode().value()));
             statusAndBody.put("response_body", ex.getResponseBodyAsString());
             return statusAndBody;
         }
@@ -376,7 +376,7 @@ public class CaseWorkerReferenceDataClient {
 
         } catch (RestClientResponseException ex) {
             HashMap<String, Object> statusAndBody = new HashMap<>(2);
-            statusAndBody.put("http_status", String.valueOf(ex.getRawStatusCode()));
+            statusAndBody.put("http_status", String.valueOf(ex.getStatusCode().value()));
             statusAndBody.put("response_body", ex.getResponseBodyAsString());
             return statusAndBody;
         }
@@ -403,7 +403,7 @@ public class CaseWorkerReferenceDataClient {
 
         } catch (RestClientResponseException ex) {
             HashMap<String, Object> statusAndBody = new HashMap<>(2);
-            statusAndBody.put("http_status", String.valueOf(ex.getRawStatusCode()));
+            statusAndBody.put("http_status", String.valueOf(ex.getStatusCode().value()));
             statusAndBody.put("response_body", ex.getResponseBodyAsString());
             return statusAndBody;
         }
@@ -424,7 +424,7 @@ public class CaseWorkerReferenceDataClient {
 
         } catch (RestClientResponseException ex) {
             HashMap<String, Object> statusAndBody = new HashMap<>(2);
-            statusAndBody.put("http_status", String.valueOf(ex.getRawStatusCode()));
+            statusAndBody.put("http_status", String.valueOf(ex.getStatusCode().value()));
             statusAndBody.put("response_body", ex.getResponseBodyAsString());
             return statusAndBody;
         }

@@ -63,7 +63,7 @@ public class CommonDataApiConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + CRD_URL + "/HearingChannel")
                         .then()
@@ -95,7 +95,7 @@ public class CommonDataApiConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + CRD_CASE_FLAG_URL + "=HearingChannel")
                         .then()
