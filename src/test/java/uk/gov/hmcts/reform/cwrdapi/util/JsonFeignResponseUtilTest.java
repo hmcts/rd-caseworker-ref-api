@@ -43,6 +43,28 @@ class JsonFeignResponseUtilTest {
     }
 
     @Test
+    void testDecode_returnsEmpty_whenBodyIsNull() {
+        Map<String, Collection<String>> header = new HashMap<>();
+        Response response = Response.builder().status(200).reason("OK").headers(header)
+                .request(mock(Request.class)).build();
+
+        Optional<Object> decoded = JsonFeignResponseUtil.decode(response, UserProfileCreationResponse.class);
+
+        assertThat(decoded).isEmpty();
+    }
+
+    @Test
+    void testMapObjectToList_returnsEmpty_whenBodyIsNull() {
+        Map<String, Collection<String>> header = new HashMap<>();
+        Response response = Response.builder().status(200).reason("OK").headers(header)
+                .request(mock(Request.class)).build();
+
+        List<Object> mapped = JsonFeignResponseUtil.mapObjectToList(response, LrdOrgInfoServiceResponse.class);
+
+        assertThat(mapped).isEmpty();
+    }
+
+    @Test
     void test_Decode_fails_with_ioException() {
         Map<String, Collection<String>> header = new HashMap<>();
         Collection<String> list = new ArrayList<>();

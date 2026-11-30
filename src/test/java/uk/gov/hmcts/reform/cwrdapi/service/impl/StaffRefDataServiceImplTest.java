@@ -1,6 +1,5 @@
 package uk.gov.hmcts.reform.cwrdapi.service.impl;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import feign.Request;
 import feign.Response;
 import org.hibernate.validator.internal.util.Contracts;
@@ -852,7 +851,7 @@ class StaffRefDataServiceImplTest {
     }
 
     @Test
-    void test_saveStaffProfile() throws JsonProcessingException {
+    void test_saveStaffProfile() {
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("12345678");
         userProfileCreationResponse.setIdamRegistrationResponse(1);
@@ -991,7 +990,7 @@ class StaffRefDataServiceImplTest {
     }
 
     @Test
-    void test_createUserProfileInIdamUP() throws JsonProcessingException {
+    void test_createUserProfileInIdamUP() {
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("12345678");
         userProfileCreationResponse.setIdamRegistrationResponse(1);
@@ -1009,7 +1008,7 @@ class StaffRefDataServiceImplTest {
         "500,Internal Server Error",
         "405,Method Not Allowed"
     })
-    void test_createUserProfileInIdamUP_error(int errorCode,String errorDescription) throws JsonProcessingException {
+    void test_createUserProfileInIdamUP_error(int errorCode,String errorDescription) {
         ErrorResponse errorResponse = new ErrorResponse(errorCode, "Failure", "Method Not Allowed ",
             errorDescription, "2022-01-10");
         String body = mapper.writeValueAsString(errorResponse);
@@ -1037,7 +1036,7 @@ class StaffRefDataServiceImplTest {
 
 
     @Test
-    void test_update_staff_profile_with_changed_values() throws JsonProcessingException {
+    void test_update_staff_profile_with_changed_values() {
 
         //ValidateStaffProfile
         //doNothing().when(validateStaffProfile).validateStaffProfile(any());
@@ -1109,7 +1108,7 @@ class StaffRefDataServiceImplTest {
 
 
     @Test
-    void test_populateStaffProfile() throws JsonProcessingException {
+    void test_populateStaffProfile() {
 
         //ValidateStaffProfile
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
@@ -1145,7 +1144,7 @@ class StaffRefDataServiceImplTest {
     }
 
     @Test
-    void test_populateStaffProfileWithCaseWorkerProfile() throws JsonProcessingException {
+    void test_populateStaffProfileWithCaseWorkerProfile() {
 
         //ValidateStaffProfile
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
@@ -1163,7 +1162,7 @@ class StaffRefDataServiceImplTest {
 
 
     @Test
-    void test_updateUserProfile() throws JsonProcessingException {
+    void test_updateUserProfile() {
 
         //ValidateStaffProfile
         staffProfileAuditService.saveStaffAudit(AuditStatus.FAILURE, null,
@@ -1200,7 +1199,7 @@ class StaffRefDataServiceImplTest {
 
 
     @Test
-    void test_create_staff_profile_with_changed_values() throws JsonProcessingException {
+    void test_create_staff_profile_with_changed_values() {
 
         CaseWorkerProfile caseWorkerProfile = new CaseWorkerProfile();
         caseWorkerProfile.setCaseWorkerId("CWID1");
@@ -1253,7 +1252,7 @@ class StaffRefDataServiceImplTest {
 
 
     @Test
-    void test_create_staff_profile_with_changed_values_PresentInUP() throws JsonProcessingException {
+    void test_create_staff_profile_with_changed_values_PresentInUP() {
 
         CaseWorkerProfile caseWorkerProfile = new CaseWorkerProfile();
         caseWorkerProfile.setCaseWorkerId("CWID3");
@@ -1321,7 +1320,7 @@ class StaffRefDataServiceImplTest {
 
 
     @Test
-    void staffProfilePendingStatusInUP() throws JsonProcessingException {
+    void staffProfilePendingStatusInUP() {
 
         UserProfileResponse userProfileResponse = new UserProfileResponse();
         userProfileResponse.setIdamId("12345678");
@@ -1359,7 +1358,7 @@ class StaffRefDataServiceImplTest {
     }
 
     @Test
-    void staffProfileDoesNotExitInIdam() throws JsonProcessingException {
+    void staffProfileDoesNotExitInIdam() {
 
         UserProfileResponse userProfileResponse = new UserProfileResponse();
 
@@ -1441,7 +1440,7 @@ class StaffRefDataServiceImplTest {
     }
 
     @Test
-    void should_return_fetchStaffProfileById_with_status_code_200() throws JsonProcessingException {
+    void should_return_fetchStaffProfileById_with_status_code_200() {
         doReturn(Optional.of(buildCaseWorkerProfile()))
                 .when(caseWorkerProfileRepository).findByCaseWorkerId(
                         "27fbd198-552e-4c32-9caf-37be1545caaf");
@@ -1480,7 +1479,7 @@ class StaffRefDataServiceImplTest {
     }
 
     @Test
-    void should_Throw_status_code_404_When_fetchStaffProfileById_not_found_in_cwp() throws JsonProcessingException {
+    void should_Throw_status_code_404_When_fetchStaffProfileById_not_found_in_cwp() {
         doReturn(Optional.of(buildCaseWorkerProfile()))
                 .when(caseWorkerProfileRepository).findByCaseWorkerId(
                         "27fbd198-552e-4c32-9caf-37be1545caaf");
@@ -1496,7 +1495,7 @@ class StaffRefDataServiceImplTest {
     }
 
     @Test
-    void should_Throw_Null_Pointer_Exception_When_ProfileById_not_found() throws JsonProcessingException {
+    void should_Throw_Null_Pointer_Exception_When_ProfileById_not_found() {
         doReturn(Optional.of(buildCaseWorkerProfile()))
                 .when(caseWorkerProfileRepository).findByCaseWorkerId("27fbd198-552e-4c32-9caf-37be1545caaf");
 
@@ -1508,7 +1507,7 @@ class StaffRefDataServiceImplTest {
     }
 
     @Test
-    void test_reInviteStaffProfile_when_no_emailId_found() throws JsonProcessingException {
+    void test_reInviteStaffProfile_when_no_emailId_found() {
         when(caseWorkerProfileRepository.findByEmailIdIgnoreCase(any())).thenReturn(null);
         Exception ex = assertThrows(StaffReferenceException.class, () -> staffRefDataServiceImpl.reinviteStaffProfile(
                 staffProfileCreationRequest));
@@ -1520,7 +1519,7 @@ class StaffRefDataServiceImplTest {
     }
 
     @Test
-    void test_reInviteStaffProfile_success() throws JsonProcessingException {
+    void test_reInviteStaffProfile_success() {
         when(caseWorkerProfileRepository.findByEmailIdIgnoreCase(any())).thenReturn(caseWorkerProfile);
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("12345678");
@@ -1541,7 +1540,7 @@ class StaffRefDataServiceImplTest {
     }
 
     @Test
-    void test_reInviteStaffProfile_Bad_Request() throws JsonProcessingException {
+    void test_reInviteStaffProfile_Bad_Request() {
         when(caseWorkerProfileRepository.findByEmailIdIgnoreCase(any())).thenReturn(caseWorkerProfile);
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("12345678");

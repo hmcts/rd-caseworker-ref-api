@@ -37,7 +37,8 @@ public class StaffProfileAuditServiceImpl implements IStaffProfileAuditService {
     @Autowired
     private StaffAuditRepository staffAuditRepository;
 
-    private static final JsonMapper objectMapper = ApplicationJsonMapper.configure(
+    // Non-final so unit tests can inject a failing mapper for JacksonException coverage.
+    private static JsonMapper objectMapper = ApplicationJsonMapper.configure(
                     JsonMapper.builder().findAndAddModules())
             .changeDefaultPropertyInclusion(incl ->
                     incl.withValueInclusion(JsonInclude.Include.NON_NULL))
