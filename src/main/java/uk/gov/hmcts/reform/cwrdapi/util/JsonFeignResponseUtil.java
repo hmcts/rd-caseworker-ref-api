@@ -33,30 +33,32 @@ public class JsonFeignResponseUtil {
     }
 
     public static Optional<Object> decode(Response response, Object clazz) {
-        if (response.body() == null) {
-            return Optional.empty();
+        Optional<Object> result = Optional.empty();
+        if (response.body() != null) {
+            try {
+                result = Optional.ofNullable(json.readValue(response.body().asReader(Charset.defaultCharset()),
+                        (Class<Object>) clazz));
+            } catch (IOException | RuntimeException e) {
+                // Jackson 3 raises unchecked JacksonException; mocked empty readers may raise IAE.
+                result = Optional.empty();
+            }
         }
-        try {
-            return Optional.ofNullable(json.readValue(response.body().asReader(Charset.defaultCharset()),
-                    (Class<Object>) clazz));
-        } catch (IOException | RuntimeException e) {
-            // Jackson 3 raises unchecked JacksonException; mocked empty readers may raise IAE.
-            return Optional.empty();
-        }
+        return result;
     }
 
     public static List<Object> mapObjectToList(Response response, Object clazz) {
-        if (response.body() == null) {
-            return List.of();
+        List<Object> result = List.of();
+        if (response.body() != null) {
+            try {
+                JavaType type = json.getTypeFactory().constructCollectionType(List.class, (Class<?>) clazz);
+                result = json.readValue(response.body().asReader(Charset.defaultCharset()), type);
+            } catch (IOException | RuntimeException e) {
+                throw new StaffReferenceException(INTERNAL_SERVER_ERROR,
+                        String.format(ERROR_IN_PARSING_THE_FEIGN_RESPONSE, ((Class<?>) clazz).getSimpleName()),
+                        e.getLocalizedMessage());
+            }
         }
-        try {
-            JavaType type = json.getTypeFactory().constructCollectionType(List.class, (Class<?>) clazz);
-            return json.readValue(response.body().asReader(Charset.defaultCharset()), type);
-        } catch (IOException | RuntimeException e) {
-            throw new StaffReferenceException(INTERNAL_SERVER_ERROR,
-                    String.format(ERROR_IN_PARSING_THE_FEIGN_RESPONSE, ((Class<?>) clazz).getSimpleName()),
-                    e.getLocalizedMessage());
-        }
+        return result;
     }
 
     public static ResponseEntity<Object> toResponseEntity(Response response, Object clazz) {
