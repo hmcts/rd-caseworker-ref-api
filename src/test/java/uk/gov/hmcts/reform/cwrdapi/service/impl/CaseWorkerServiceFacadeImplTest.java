@@ -1,6 +1,5 @@
 package uk.gov.hmcts.reform.cwrdapi.service.impl;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.ImmutableList;
 import jakarta.validation.constraints.NotNull;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -16,9 +15,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.multipart.MultipartFile;
+import tools.jackson.databind.json.JsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.CaseWorkerDomain;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.CaseWorkerProfile;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.ServiceRoleMapping;
+import uk.gov.hmcts.reform.cwrdapi.config.ApplicationJsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.controllers.advice.InvalidRequestException;
 import uk.gov.hmcts.reform.cwrdapi.controllers.advice.StaffReferenceException;
 import uk.gov.hmcts.reform.cwrdapi.controllers.internal.impl.CaseWorkerInternalApiClientImpl;
@@ -271,7 +272,7 @@ class CaseWorkerServiceFacadeImplTest {
         ResponseEntity<Object> responseEntity = caseWorkerServiceFacade.processFile(multipartFile);
         verify(caseWorkerInternalApiClient,times(1)).postRequest(any(),anyString());
         assertThat(responseEntity.getStatusCode()).isEqualTo(HttpStatus.OK);
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = ApplicationJsonMapper.create();
         String responseString = mapper.writeValueAsString(responseEntity.getBody());
         assertTrue(responseString.contains("1 record(s) failed validation and 1 record(s) uploaded"));
     }
@@ -342,7 +343,7 @@ class CaseWorkerServiceFacadeImplTest {
         when(caseWorkerProfileConverter.getSuspendedRowIds()).thenReturn(List.of(1L));
         ResponseEntity<Object> responseEntity = caseWorkerServiceFacade.processFile(multipartFile);
         assertThat(responseEntity.getStatusCode()).isEqualTo(HttpStatus.OK);
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = ApplicationJsonMapper.create();
         String responseString = mapper.writeValueAsString(responseEntity.getBody());
         assertTrue(responseString.contains("1 record(s) uploaded and 1 record(s) suspended"));
     }
@@ -380,7 +381,7 @@ class CaseWorkerServiceFacadeImplTest {
         when(caseWorkerProfileConverter.getSuspendedRowIds()).thenReturn(List.of(2L));
         ResponseEntity<Object> responseEntity = caseWorkerServiceFacade.processFile(multipartFile);
         assertThat(responseEntity.getStatusCode()).isEqualTo(HttpStatus.OK);
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = ApplicationJsonMapper.create();
         String responseString = mapper.writeValueAsString(responseEntity.getBody());
         assertTrue(responseString.contains("1 record(s) failed validation and 1 record(s) suspended"));
     }
@@ -427,7 +428,7 @@ class CaseWorkerServiceFacadeImplTest {
         when(caseWorkerProfileConverter.getSuspendedRowIds()).thenReturn(List.of(2L));
         ResponseEntity<Object> responseEntity = caseWorkerServiceFacade.processFile(multipartFile);
         assertThat(responseEntity.getStatusCode()).isEqualTo(HttpStatus.OK);
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = ApplicationJsonMapper.create();
         String responseString = mapper.writeValueAsString(responseEntity.getBody());
         assertTrue(responseString.contains("1 record(s) failed validation, 1 record(s) uploaded, and "
             + "1 record(s) suspended"));

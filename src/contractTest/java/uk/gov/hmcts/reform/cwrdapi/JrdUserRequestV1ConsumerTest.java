@@ -70,7 +70,7 @@ public class JrdUserRequestV1ConsumerTest {
         var actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .body(createJrdProfileSearchRequest().toString())
                         .contentType(ContentType.JSON)
                         .post(mockServer.getUrl() + JRD_GET_PROFILES_URL + "/search")
@@ -105,7 +105,7 @@ public class JrdUserRequestV1ConsumerTest {
         var actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .body(createJrdProfileUserRequest().toString())
                         .contentType(ContentType.JSON)
                         .post(mockServer.getUrl() + JRD_GET_PROFILES_URL + "/fetch")
@@ -141,7 +141,7 @@ public class JrdUserRequestV1ConsumerTest {
         var actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .body(createJrdProfileUpdateRequest().toString())
                         .contentType(ContentType.JSON)
                         .post(mockServer.getUrl() + JRD_GET_PROFILES_URL)
@@ -177,7 +177,7 @@ public class JrdUserRequestV1ConsumerTest {
         var actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .body(createJrdProfileForServiceNameRequest().toString())
                         .contentType(ContentType.JSON)
                         .post(mockServer.getUrl() + JRD_GET_PROFILES_URL)

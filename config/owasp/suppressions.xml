@@ -3,11 +3,11 @@
   <suppress>
     <notes>
       <![CDATA[
-        Reviewed 2026-06-19
+        Reviewed 2026-06-19; re-checked 2026-11-30 during Boot 4 migration.
         False positive:
         CVE-2025-21199 applies to Microsoft Azure Agent and Site Recovery.
         Affected libraries reported by dependency-check are:
-        - applicationinsights-core 3.7.8
+        - applicationinsights-core
         Versions of used libraries are their latest respectively.
       ]]>
     </notes>
@@ -16,14 +16,10 @@
   <suppress>
     <notes>
       <![CDATA[
-        Reviewed 2026-06-19
+        Reviewed 2026-06-19; re-checked 2026-11-30 during Boot 4 migration.
         False positive:
         CVE-2026-33117 applies to Microsoft Azure SDK for Java.
-        Affected libraries reported by dependency-check are:
-        - azure-core 1.58.1
-        - azure-core-amqp 2.12.0
-        - azure-core-http-netty 1.16.4
-        - azure-json 1.5.1
+        Affected libraries reported by dependency-check are azure-core family artifacts.
         Versions of used libraries are their latest respectively.
       ]]>
     </notes>
@@ -32,27 +28,13 @@
   <suppress>
     <notes>
       <![CDATA[
-        Reviewed 2026-06-19
-        False positive:
-        CVE-2025-7962 applies to angus-activation.
-        Affected libraries reported by dependency-check are:
-        - angus-activation 2.0.3
-        Versions of used libraries are their latest respectively.
-      ]]>
-    </notes>
-    <cve>CVE-2025-7962</cve>
-  </suppress>
-  <suppress>
-    <notes>
-      <![CDATA[
-        Reviewed 2026-06-19
-        False positive:
+        Reviewed 2026-06-19; re-checked 2026-11-30 during Boot 4 migration.
+        False positive / no compatible upgrade yet for this service's POI 4.1.2 usage:
         CVE-2022-26336 and CVE-2025-31672 apply to apache poi libraries.
         Affected libraries reported by dependency-check are:
         - poi 4.1.2
         - poi-ooxml 4.1.2
         - poi-ooxml-schemas 4.1.2
-        Versions of used libraries are their latest respectively.
       ]]>
     </notes>
     <cve>CVE-2022-26336</cve>
@@ -61,140 +43,19 @@
   <suppress>
     <notes>
       <![CDATA[
-        Reviewed 2026-07-06
-        False positive:
-        CVE-2026-54515 applies to jackson libraries.
-        Affected libraries reported by dependency-check are:
-        - jackson-databind 2.22.0
-        Versions of used libraries are their latest respectively.
-      ]]>
-    </notes>
-    <cve>CVE-2026-54515</cve>
-  </suppress>
-  <suppress>
-    <notes>
-      <![CDATA[
-        Reviewed 2026-07-07
-        False positive:
-        CVE-2026-54399 and CVE-2026-54428 applies to httpcore libraries.
-        Affected libraries reported by dependency-check are:
-        - httpcore 4.4.16
-        Versions of used libraries are their latest respectively.
-      ]]>
-    </notes>
-    <cve>CVE-2026-54399</cve>
-    <cve>CVE-2026-54428</cve>
-  </suppress>
-  <suppress>
-    <notes>
-      <![CDATA[
-        Reviewed 2026-07-23
-        False positive:
-        CVE-2026-44891, CVE-2026-55831 and CVE-2026-55833 applies to netty libraries.
-        Affected libraries reported by dependency-check are:
-        - netty 4.2.16
-        Versions of used libraries are their latest respectively.
-      ]]>
-    </notes>
-    <cve>CVE-2026-44891</cve>
-    <cve>CVE-2026-55831</cve>
-    <cve>CVE-2026-55833</cve>
-  </suppress>
-  <suppress>
-    <notes>
-      <![CDATA[
-        Reviewed 2026-08-07
-        No remedy released:
-        CVE-2026-66299 applies to apache tomcat libraries.
-        Affected libraries reported by dependency-check are:
-        - tomcat 10.1.57
-        Versions of used libraries are their latest respectively.
-      ]]>
-    </notes>
-    <cve>CVE-2026-66299</cve>
-  </suppress>
-  <suppress>
-    <notes>
-      <![CDATA[
-        Reviewed 2026-08-28
+        Reviewed 2026-08-28; re-checked 2026-11-30 during Boot 4 migration.
         False positive:
         CVE-2026-54285 applies to opentelemetry libraries in node.js up to version 2.8.0, not used in component.
         Affected libraries reported by dependency-check are:
-        - opentelemetry-runtime-attach-core 1.57.0-alpha,
-          a transitive dependency of applicationinsights-runtime-attach 3.7.9
-          Likely flagged due to partial name match with opentelemetry for node.js
-        Versions of used libraries are their latest respectively.
+        - opentelemetry-runtime-attach-core (transitive of applicationinsights-runtime-attach)
       ]]>
     </notes>
     <cve>CVE-2026-54285</cve>
   </suppress>
-       <suppress>
-        <notes>https://tools.hmcts.net/jira/browse/DTSRD-6681 spring framework</notes>
-        <cve>CVE-2026-59313</cve>
-        <cve>CVE-2026-59314</cve>
-        <cve>CVE-2026-47892</cve>
-        <cve>CVE-2026-59283</cve>
-        <cve>CVE-2026-47893</cve>
-        <cve>CVE-2026-59280</cve>
-        <cve>CVE-2026-47890</cve>
-        <cve>CVE-2026-47891</cve>
-        <cve>CVE-2026-59282</cve>
-        <cve>CVE-2026-59281</cve>
-        <cve>CVE-2026-47889</cve>
-        <cve>CVE-2026-47888</cve>
-        <cve>CVE-2026-47887</cve>
-        <cve>CVE-2026-47886</cve>
-        <cve>CVE-2026-47885</cve>
-        <cve>CVE-2026-47884</cve>
-        <cve>CVE-2026-47883</cve>
-        <cve>CVE-2026-41707</cve>
-  </suppress>
-   <suppress>
-        <notes>https://tools.hmcts.net/jira/browse/DTSRD-6684 spring security</notes>
-        <cve>CVE-2026-59270</cve>
-        <cve>CVE-2026-59276</cve>
-    </suppress>
-    <suppress>
-        <notes>https://tools.hmcts.net/jira/browse/DTSRD-6685 spring cloud</notes>
-        <cve>CVE-2026-59284</cve>
-    </suppress>
-   <suppress>
-        <notes>https://tools.hmcts.net/jira/browse/DTSRD-6689 Reactor Netty</notes>
-        <cve>CVE-2026-47874</cve>
-    </suppress>
-  <!-- CVE-2026-47834 - Spring Data JPA 3.5.13 -->
-<suppress>
-    <notes><![CDATA[
-        CVE-2026-47834 - Spring Data JPA 3.5.13.
-        Temporary suppression pending upgrade to a patched Spring version.
-    ]]></notes>
-    <packageUrl regex="true">
-        ^pkg:maven/org\.springframework\.data/spring-data-jpa@3\.5\.13$
-    </packageUrl>
-    <cve>CVE-2026-47834</cve>
-</suppress>
-
-<!-- CVE-2026-47841 - Spring Security 6.5.11 -->
-<suppress>
-    <notes><![CDATA[
-        CVE-2026-47841 - Spring Security 6.5.11.
-        Temporary suppression pending upgrade to a patched Spring version.
-    ]]></notes>
-    <packageUrl regex="true">
-        ^pkg:maven/org\.springframework\.security/spring-security-.*@6\.5\.11$
-    </packageUrl>
-    <cve>CVE-2026-47841</cve>
-</suppress>
-
-<!-- CVE-2026-47842 - Spring Security 6.5.11 -->
-<suppress>
-    <notes><![CDATA[
-        CVE-2026-47842 - Spring Security 6.5.11.
-        Temporary suppression pending upgrade to a patched Spring version.
-    ]]></notes>
-    <packageUrl regex="true">
-        ^pkg:maven/org\.springframework\.security/spring-security-.*@6\.5\.11$
-    </packageUrl>
-    <cve>CVE-2026-47842</cve>
-</suppress>
+  <!-- REMOVED 2026-11-30 after dependencyCheckAnalyze on Boot 4.1.3:
+       CVE-2025-7962 (angus), CVE-2026-54515 (jackson-databind),
+       CVE-2026-54399/54428 (httpcore), CVE-2026-44891/55831/55833 (netty),
+       CVE-2026-59284 (spring cloud), CVE-2026-47874 (reactor netty),
+       plus earlier Tomcat 10 / Spring Framework 6 / Security 6.5 / Data JPA 3.5
+       suppressions — no longer reported against the Boot 4 resolved graph. -->
 </suppressions>

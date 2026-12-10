@@ -5,9 +5,8 @@ import au.com.dius.pact.provider.junit5.PactVerificationInvocationContextProvide
 import au.com.dius.pact.provider.junitsupport.Provider;
 import au.com.dius.pact.provider.junitsupport.State;
 import au.com.dius.pact.provider.junitsupport.loader.PactBroker;
-import au.com.dius.pact.provider.spring.junit5.MockMvcTestTarget;
+import au.com.dius.pact.provider.spring.spring7.Spring7MockMvcTestTarget;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import feign.Request;
 import feign.Response;
 import org.junit.jupiter.api.BeforeEach;
@@ -20,9 +19,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import tools.jackson.databind.json.JsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.RoleAdditionResponse;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.UserProfileResponse;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.UserProfileRolesResponse;
+import uk.gov.hmcts.reform.cwrdapi.config.ApplicationJsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.controllers.CaseWorkerRefUsersController;
 import uk.gov.hmcts.reform.cwrdapi.controllers.StaffRefDataController;
 import uk.gov.hmcts.reform.cwrdapi.controllers.feign.LocationReferenceDataFeignClient;
@@ -178,7 +179,7 @@ public class StaffReferenceDataProviderTest {
 
     @BeforeEach
     void beforeCreate(PactVerificationContext context) {
-        MockMvcTestTarget testTarget = new MockMvcTestTarget();
+        Spring7MockMvcTestTarget testTarget = new Spring7MockMvcTestTarget();
         testTarget.setControllers(
                 new CaseWorkerRefUsersController(
                     RD_CW_REF_API, 20, "caseWorkerId",
@@ -213,7 +214,7 @@ public class StaffReferenceDataProviderTest {
 
     @State({"A list of staff profiles for CRD request by service names"})
     public void fetchListOfStaffProfilesByServiceNames() throws JsonProcessingException {
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = ApplicationJsonMapper.create();
 
         LrdOrgInfoServiceResponse lrdOrgInfoServiceResponse = new LrdOrgInfoServiceResponse();
         lrdOrgInfoServiceResponse.setServiceCode("BFA1");
@@ -480,7 +481,7 @@ public class StaffReferenceDataProviderTest {
 
     @State({"A Staff profile create request is submitted"})
     public void createStaffUserProfile() throws JsonProcessingException {
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = ApplicationJsonMapper.create();
 
         UserProfileCreationResponse userProfileResponse = new UserProfileCreationResponse();
         userProfileResponse.setIdamId(UUID.randomUUID().toString());
@@ -519,7 +520,7 @@ public class StaffReferenceDataProviderTest {
         userProfileResponse.setFirstName("testFNChanged");
         userProfileResponse.setLastName("testLNChanged");
 
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = ApplicationJsonMapper.create();
         when(userProfileFeignClient.getUserProfileWithRolesById(any(),any()))
                 .thenReturn(Response.builder()
                         .request(Request.create(Request.HttpMethod.POST, "", new HashMap<>(), Request.Body.empty(),
@@ -604,7 +605,7 @@ public class StaffReferenceDataProviderTest {
     public void fetchStaffProfileById() throws JsonProcessingException {
 
 
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = ApplicationJsonMapper.create();
 
         UserProfileResponse userProfileResponse = new UserProfileResponse();
         userProfileResponse.setIdamId("12345678");
