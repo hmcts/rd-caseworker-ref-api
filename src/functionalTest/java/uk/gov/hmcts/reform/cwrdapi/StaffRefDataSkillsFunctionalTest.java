@@ -42,7 +42,7 @@ public class StaffRefDataSkillsFunctionalTest extends AuthorizationFunctionalTes
     public static final int BHA1_SKILL_COUNT = 1;
     public static final int AAA6_SKILL_COUNT = 2;
     public static final int ABA5_SKILL_COUNT = 13;
-    public static final int ABA6_SKILL_COUNT = 32;
+    public static final int ABA6_SKILL_COUNT = 35;
     public static final int ABA2_SKILL_COUNT = 9;
     public static final int HRS_SKILL_COUNT  = 15;
 
