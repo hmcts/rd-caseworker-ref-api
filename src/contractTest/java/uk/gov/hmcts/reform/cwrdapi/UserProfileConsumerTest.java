@@ -9,9 +9,8 @@ import au.com.dius.pact.consumer.junit5.PactTestFor;
 import au.com.dius.pact.core.model.PactSpecVersion;
 import au.com.dius.pact.core.model.RequestResponsePact;
 import au.com.dius.pact.core.model.annotations.Pact;
-import au.com.dius.pact.core.model.annotations.PactFolder;
+import au.com.dius.pact.core.model.annotations.PactDirectory;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.Maps;
 import groovy.util.logging.Slf4j;
 import io.restassured.http.ContentType;
@@ -27,6 +26,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
+import tools.jackson.databind.json.JsonMapper;
+import uk.gov.hmcts.reform.cwrdapi.config.ApplicationJsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.request.DeleteUserProfilesRequest;
 
 import java.io.IOException;
@@ -42,7 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @ExtendWith(PactConsumerTestExt.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @PactTestFor(providerName = "rd_user_profile_api_service", pactVersion = PactSpecVersion.V3)
-@PactFolder("pacts")
+@PactDirectory("pacts")
 public class UserProfileConsumerTest {
 
     private static final String UP_URL = "/v1/userprofile/";
@@ -76,7 +77,7 @@ public class UserProfileConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeadersForpostApi())
+                        .headers(getHttpHeadersForpostApi().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .body(createUserProfileRetrieveRequest().toString())
                         .post(mockServer.getUrl() + UP_URL + "users" + "?showdeleted=true&rolesRequired=true")
@@ -110,7 +111,7 @@ public class UserProfileConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + UP_URL + "?userId=007")
                         .then()
@@ -142,7 +143,7 @@ public class UserProfileConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + UP_URL + "007" + "/roles")
                         .then()
@@ -206,7 +207,7 @@ public class UserProfileConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + UP_URL + "idamStatus" + "?category=caseworker")
                         .then()
@@ -239,7 +240,7 @@ public class UserProfileConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders(true))
+                        .headers(getHttpHeaders(true).toSingleValueMap())
                         .body(createUserProfileUpdateRequest().toString())
                         .put(mockServer.getUrl() + UP_URL + "007")
                         .then()
@@ -272,7 +273,7 @@ public class UserProfileConsumerTest {
         var actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeadersForpostApi())
+                        .headers(getHttpHeadersForpostApi().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .body(deleteRequestBody)
                         .delete(mockServer.getUrl() + UP_URL)
@@ -308,7 +309,7 @@ public class UserProfileConsumerTest {
         var actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeadersForpostApi())
+                        .headers(getHttpHeadersForpostApi().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .body(deleteRequestBody)
                         .delete(mockServer.getUrl() + UP_URL)
@@ -318,7 +319,7 @@ public class UserProfileConsumerTest {
     }
 
     private static String getDeleteRequestString() throws JsonProcessingException {
-        ObjectMapper objectMapper = new ObjectMapper();
+        JsonMapper objectMapper = ApplicationJsonMapper.create();
         List<String> userIds = new ArrayList<>();
         userIds.add("8dfe911f-bb02-4356-9c02-afa4bdccbb16");
         DeleteUserProfilesRequest deleteUserRequest = new DeleteUserProfilesRequest(userIds);
@@ -373,7 +374,7 @@ public class UserProfileConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders(true))
+                        .headers(getHttpHeaders(true).toSingleValueMap())
                         .body(createUserProfileCreateRequest().toString())
                         .post(mockServer.getUrl() + UP_URL)
                         .then()

@@ -65,7 +65,7 @@ public class LocationReferenceDataConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + GET_LRD_COURT_VENUE_URL)
                         .then()
@@ -96,7 +96,7 @@ public class LocationReferenceDataConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + GET_LRD_COURT_VENUE_URL + "/services" + "?service_code=1")
                         .then()
@@ -128,7 +128,7 @@ public class LocationReferenceDataConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + GET_LRD_COURT_VENUE_URL + "/venue-search" + "?search-string=456")
                         .then()
@@ -159,7 +159,7 @@ public class LocationReferenceDataConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + GET_LRD_URL + "/building-locations"
                                 + "?building_location_name=Taylor House Tribunal Hearing Centre")
@@ -191,7 +191,7 @@ public class LocationReferenceDataConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + GET_LRD_URL + "/building-locations/search" + "?search=Taylor")
                         .then()
@@ -224,7 +224,7 @@ public class LocationReferenceDataConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + GET_LRD_URL + "/regions" + "?region=National")
                         .then()
@@ -257,7 +257,7 @@ public class LocationReferenceDataConsumerTest {
         String actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .contentType(ContentType.JSON)
                         .get(mockServer.getUrl() + LRD_URL + "?ccdServiceNames=cmc")
                         .then()

@@ -1,7 +1,6 @@
 package uk.gov.hmcts.reform.cwrdapi;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.json.JSONException;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -9,6 +8,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
+import tools.jackson.databind.json.JsonMapper;
+import uk.gov.hmcts.reform.cwrdapi.config.ApplicationJsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.controllers.response.StaffRefDataJobTitle;
 import uk.gov.hmcts.reform.cwrdapi.controllers.response.StaffRefDataUserType;
 import uk.gov.hmcts.reform.cwrdapi.controllers.response.StaffRefDataUserTypesResponse;
@@ -308,7 +309,7 @@ public class StaffRefDataIntegrationTest extends AuthorizationEnabledIntegration
 
     void validateUserTypes(List<StaffRefDataUserType> userTypes) throws JsonProcessingException, JSONException {
 
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = ApplicationJsonMapper.create();
 
         String actual = mapper.writeValueAsString(getUserTypesData());
         String userTypesData = mapper.writeValueAsString(userTypes);

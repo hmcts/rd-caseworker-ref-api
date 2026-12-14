@@ -1,8 +1,6 @@
 package uk.gov.hmcts.reform.cwrdapi.service.impl;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +8,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
+import uk.gov.hmcts.reform.cwrdapi.config.ApplicationJsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.controllers.request.StaffProfileCreationRequest;
 import uk.gov.hmcts.reform.cwrdapi.domain.StaffAudit;
 import uk.gov.hmcts.reform.cwrdapi.oidc.JwtGrantedAuthoritiesConverter;
@@ -36,7 +37,12 @@ public class StaffProfileAuditServiceImpl implements IStaffProfileAuditService {
     @Autowired
     private StaffAuditRepository staffAuditRepository;
 
-    private static ObjectMapper objectMapper = new ObjectMapper();
+    // Non-final so unit tests can inject a failing mapper for JacksonException coverage.
+    private static JsonMapper objectMapper = ApplicationJsonMapper.configure(
+                    JsonMapper.builder().findAndAddModules())
+            .changeDefaultPropertyInclusion(incl ->
+                    incl.withValueInclusion(JsonInclude.Include.NON_NULL))
+            .build();
 
 
     @Async
@@ -51,7 +57,6 @@ public class StaffProfileAuditServiceImpl implements IStaffProfileAuditService {
 
             UserInfo userInfo = jwtGrantedAuthoritiesConverter.getUserInfo();
             String userId = (nonNull(userInfo) && nonNull(userInfo.getUid())) ? userInfo.getUid() : null;
-            objectMapper.setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL);
             String request = objectMapper.writeValueAsString(staffProfileCreationRequest);
 
             StaffAudit staffAudit = StaffAudit.builder()
@@ -65,7 +70,7 @@ public class StaffProfileAuditServiceImpl implements IStaffProfileAuditService {
                     .build();
 
             staffAuditRepository.save(staffAudit);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             log.error("{}:: Failure error Message {} in saveStaffAudit {}  ", loggingComponentName, e.getMessage(),
                     caseWorkerId);
         }

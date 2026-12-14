@@ -4,8 +4,8 @@ import feign.Request;
 import feign.Response;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.MultiValueMap;
 import uk.gov.hmcts.reform.cwrdapi.controllers.advice.StaffReferenceException;
 import uk.gov.hmcts.reform.cwrdapi.controllers.response.LrdOrgInfoServiceResponse;
 import uk.gov.hmcts.reform.cwrdapi.controllers.response.UserProfileCreationResponse;
@@ -43,6 +43,28 @@ class JsonFeignResponseUtilTest {
     }
 
     @Test
+    void testDecode_returnsEmpty_whenBodyIsNull() {
+        Map<String, Collection<String>> header = new HashMap<>();
+        Response response = Response.builder().status(200).reason("OK").headers(header)
+                .request(mock(Request.class)).build();
+
+        Optional<Object> decoded = JsonFeignResponseUtil.decode(response, UserProfileCreationResponse.class);
+
+        assertThat(decoded).isEmpty();
+    }
+
+    @Test
+    void testMapObjectToList_returnsEmpty_whenBodyIsNull() {
+        Map<String, Collection<String>> header = new HashMap<>();
+        Response response = Response.builder().status(200).reason("OK").headers(header)
+                .request(mock(Request.class)).build();
+
+        List<Object> mapped = JsonFeignResponseUtil.mapObjectToList(response, LrdOrgInfoServiceResponse.class);
+
+        assertThat(mapped).isEmpty();
+    }
+
+    @Test
     void test_Decode_fails_with_ioException() {
         Map<String, Collection<String>> header = new HashMap<>();
         Collection<String> list = new ArrayList<>();
@@ -66,12 +88,12 @@ class JsonFeignResponseUtilTest {
                 "content-length"));
         header.put("content-encoding", list);
 
-        MultiValueMap<String, String> responseHeader = JsonFeignResponseUtil.convertHeaders(header);
-        assertThat(responseHeader).isNotEmpty();
+        HttpHeaders responseHeader = JsonFeignResponseUtil.convertHeaders(header);
+        assertThat(responseHeader.isEmpty()).isFalse();
 
         Collection<String> emptylist = new ArrayList<>();
         header.put("content-encoding", emptylist);
-        MultiValueMap<String, String> responseHeader1 = JsonFeignResponseUtil.convertHeaders(header);
+        HttpHeaders responseHeader1 = JsonFeignResponseUtil.convertHeaders(header);
 
         assertThat(responseHeader1.get("content-encoding")).isEmpty();
     }
@@ -87,7 +109,7 @@ class JsonFeignResponseUtilTest {
         ResponseEntity entity = JsonFeignResponseUtil.toResponseEntity(response, UserProfileCreationResponse.class);
         assertThat(entity).isNotNull();
         assertThat(entity.getStatusCode().value()).isEqualTo(200);
-        assertThat(entity.getHeaders()).isNotEmpty();
+        assertThat(entity.getHeaders().isEmpty()).isFalse();
         assertThat(((UserProfileCreationResponse) entity.getBody()).getIdamId()).isEqualTo("1");
     }
 

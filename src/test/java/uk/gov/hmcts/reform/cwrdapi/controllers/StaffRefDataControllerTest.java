@@ -18,7 +18,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.MultiValueMap;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.Location;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.Role;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.ServiceResponse;
@@ -102,7 +101,7 @@ class StaffRefDataControllerTest {
                 .caseWorkerId(UUID.randomUUID().toString())
                 .build();
 
-        responseEntity = new ResponseEntity<>(srResponse, null, HttpStatus.OK);
+        responseEntity = ResponseEntity.status(HttpStatus.OK).body(srResponse);
 
         userTypes = new ArrayList<>();
         userTypes.add(new UserType(1L, "Test"));
@@ -266,7 +265,7 @@ class StaffRefDataControllerTest {
                 .serviceCode(serviceId)
                 .build();
 
-        advancedSearchResponse = new ResponseEntity<>(List.of(searchResponse), null, HttpStatus.OK);
+        advancedSearchResponse = ResponseEntity.status(HttpStatus.OK).body(List.of(searchResponse));
         when(staffRefDataService.retrieveStaffProfile(eq(searchReq), Mockito.any(PageRequest.class)))
                 .thenReturn(advancedSearchResponse);
         ResponseEntity<List<SearchStaffUserResponse>> response =
@@ -311,8 +310,8 @@ class StaffRefDataControllerTest {
                 .serviceCode("BFA1")
                 .build();
 
-        advancedSearchResponse = new ResponseEntity<>(Arrays.asList(searchResponse,searchResponse2), null,
-                HttpStatus.OK);
+        advancedSearchResponse = ResponseEntity.status(HttpStatus.OK)
+                .body(Arrays.asList(searchResponse, searchResponse2));
         when(staffRefDataService.retrieveStaffProfile(eq(searchReq), Mockito.any(PageRequest.class)))
                 .thenReturn(advancedSearchResponse);
         ResponseEntity<List<SearchStaffUserResponse>> response =
@@ -338,7 +337,7 @@ class StaffRefDataControllerTest {
                 .location(location)
                 .build();
 
-        advancedSearchResponse = new ResponseEntity<>(List.of(searchResponse), null, HttpStatus.OK);
+        advancedSearchResponse = ResponseEntity.status(HttpStatus.OK).body(List.of(searchResponse));
         when(staffRefDataService.retrieveStaffProfile(eq(searchReq), Mockito.any(PageRequest.class)))
                 .thenReturn(advancedSearchResponse);
         ResponseEntity<List<SearchStaffUserResponse>> response =
@@ -376,7 +375,7 @@ class StaffRefDataControllerTest {
                 .userType(userType)
                 .build();
 
-        advancedSearchResponse = new ResponseEntity<>(List.of(searchResponse), null, HttpStatus.OK);
+        advancedSearchResponse = ResponseEntity.status(HttpStatus.OK).body(List.of(searchResponse));
         when(staffRefDataService.retrieveStaffProfile(eq(searchReq), Mockito.any(PageRequest.class)))
                 .thenReturn(advancedSearchResponse);
         ResponseEntity<List<SearchStaffUserResponse>> response = staffRefDataController
@@ -416,7 +415,7 @@ class StaffRefDataControllerTest {
                 .jobTitle(jobTitileId)
                 .build();
 
-        advancedSearchResponse = new ResponseEntity<>(List.of(searchResponse), null, HttpStatus.OK);
+        advancedSearchResponse = ResponseEntity.status(HttpStatus.OK).body(List.of(searchResponse));
         when(staffRefDataService.retrieveStaffProfile(eq(searchReq), Mockito.any(PageRequest.class)))
                 .thenReturn(advancedSearchResponse);
         ResponseEntity<List<SearchStaffUserResponse>> response =
@@ -455,7 +454,7 @@ class StaffRefDataControllerTest {
                 .skill("1")
                 .build();
 
-        advancedSearchResponse = new ResponseEntity<>(List.of(searchResponse), null, HttpStatus.OK);
+        advancedSearchResponse = ResponseEntity.status(HttpStatus.OK).body(List.of(searchResponse));
         when(staffRefDataService.retrieveStaffProfile(eq(searchReq), Mockito.any(PageRequest.class)))
                 .thenReturn(advancedSearchResponse);
         ResponseEntity<List<SearchStaffUserResponse>> response =
@@ -497,7 +496,7 @@ class StaffRefDataControllerTest {
                 .role(roleId)
                 .build();
 
-        advancedSearchResponse = new ResponseEntity<>(List.of(searchResponse), null, HttpStatus.OK);
+        advancedSearchResponse = ResponseEntity.status(HttpStatus.OK).body(List.of(searchResponse));
         when(staffRefDataService.retrieveStaffProfile(eq(searchReq), Mockito.any(PageRequest.class)))
                 .thenReturn(advancedSearchResponse);
         ResponseEntity<List<SearchStaffUserResponse>> response = staffRefDataController
@@ -556,7 +555,7 @@ class StaffRefDataControllerTest {
                 .role("task supervisor,case allocator,staff administrator")
                 .build();
 
-        advancedSearchResponse = new ResponseEntity<>(List.of(searchResponse), null, HttpStatus.OK);
+        advancedSearchResponse = ResponseEntity.status(HttpStatus.OK).body(List.of(searchResponse));
         when(staffRefDataService.retrieveStaffProfile(eq(searchReq), Mockito.any(PageRequest.class)))
                 .thenReturn(advancedSearchResponse);
         ResponseEntity<List<SearchStaffUserResponse>> response =
@@ -571,7 +570,7 @@ class StaffRefDataControllerTest {
 
     @Test
     void should_return_staffProfiles_with_no_data_found_status_code_200() {
-        advancedSearchResponse = new ResponseEntity<>(new ArrayList<>(), null, HttpStatus.OK);
+        advancedSearchResponse = ResponseEntity.status(HttpStatus.OK).body(new ArrayList<>());
         when(staffRefDataService.retrieveStaffProfile(eq(searchReq), Mockito.any(PageRequest.class)))
                 .thenReturn(advancedSearchResponse);
         ResponseEntity<List<SearchStaffUserResponse>> response = staffRefDataController
@@ -584,9 +583,10 @@ class StaffRefDataControllerTest {
 
     @Test
     void should_return_staffProfiles_validateTotalRecords_status_code_200() {
-        MultiValueMap<String, String> headers = new HttpHeaders();
+        HttpHeaders headers = new HttpHeaders();
         headers.add("total-records","2");
-        advancedSearchResponse = new ResponseEntity<>(List.of(searchResponse,searchResponse), headers, HttpStatus.OK);
+        advancedSearchResponse = ResponseEntity.status(HttpStatus.OK).headers(headers)
+                .body(List.of(searchResponse, searchResponse));
         when(staffRefDataService.retrieveStaffProfile(eq(searchReq), Mockito.any(PageRequest.class)))
                 .thenReturn(advancedSearchResponse);
         ResponseEntity<List<SearchStaffUserResponse>> response = staffRefDataController
@@ -673,7 +673,7 @@ class StaffRefDataControllerTest {
 
     @Test
     void shouldFetchCaseworkerDetails() {
-        fetchStaffById = new ResponseEntity<>(searchStaffUserByIdResponse, null, HttpStatus.OK);
+        fetchStaffById = ResponseEntity.ok(searchStaffUserByIdResponse);
         when(staffRefDataService.fetchStaffProfileById("185a0254-ff80-458b-8f62-2a759788afd2"))
                 .thenReturn(fetchStaffById);
         ResponseEntity<SearchStaffUserByIdResponse> actual = staffRefDataController.fetchStaffProfileById(
@@ -729,7 +729,7 @@ class StaffRefDataControllerTest {
                         .build();
 
         final ResponseEntity<Object> expectedResponseEntity =
-                new ResponseEntity<>(srJobTitleResponse, null, HttpStatus.OK);
+                ResponseEntity.status(HttpStatus.OK).body(srJobTitleResponse);
 
 
         //when
@@ -771,7 +771,7 @@ class StaffRefDataControllerTest {
                 .build();
 
         final ResponseEntity<Object> expectedResponseEntity =
-                new ResponseEntity<>(srJobTitleResponse, null, HttpStatus.OK);
+                ResponseEntity.status(HttpStatus.OK).body(srJobTitleResponse);
         //when
         when(staffRefDataService.getJobTitles()).thenReturn(List.of());
 
@@ -797,7 +797,7 @@ class StaffRefDataControllerTest {
     void should_return_staff_search_by_name_with_search_string_status_code_200(String searchString) {
 
         ResponseEntity<List<SearchStaffUserResponse>> searchStaffUserResponseEntity =
-                new ResponseEntity<>(List.of(searchResponse), null, HttpStatus.OK);
+                ResponseEntity.status(HttpStatus.OK).body(List.of(searchResponse));
         when(staffRefDataService.retrieveStaffUserByName(eq(searchString), Mockito.any(PageRequest.class)))
                 .thenReturn(searchStaffUserResponseEntity);
         ResponseEntity<List<SearchStaffUserResponse>> response =

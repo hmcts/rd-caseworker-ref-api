@@ -1,0 +1,406 @@
+{
+  "consumer": {
+    "name": "crd_case_worker_ref_service"
+  },
+  "interactions": [
+    {
+      "description": "valid request to create profile data",
+      "providerStates": [
+        {
+          "name": "A user profile create request is submitted"
+        }
+      ],
+      "request": {
+        "body": {
+          "email": "james.bond@justice.gov.uk",
+          "emailCommsConsent": true,
+          "firstName": "james",
+          "languagePreference": "EN",
+          "lastName": "bond",
+          "postalCommsConsent": true,
+          "resendInvite": false,
+          "roles": [
+            "Secret-Agent"
+          ],
+          "userCategory": "PROFESSIONAL",
+          "userType": "INTERNAL"
+        },
+        "headers": {
+          "Content-Type": "application/json; charset=UTF-8"
+        },
+        "matchingRules": {
+          "body": {
+            "$.email": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.emailCommsConsent": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.firstName": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.languagePreference": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.lastName": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.postalCommsConsent": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.resendInvite": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.roles[0]": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.userCategory": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.userType": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "method": "POST",
+        "path": "/v1/userprofile/"
+      },
+      "response": {
+        "body": {
+          "idamId": "uuid format id",
+          "idamRegistrationResponse": 201
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$.idamId": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 201
+      }
+    },
+    {
+      "description": "valid request to update profile data roles",
+      "providerStates": [
+        {
+          "name": "A user profile update request is submitted for roles"
+        }
+      ],
+      "request": {
+        "body": {
+          "email": "james.bond@justice.gov.uk",
+          "firstName": "james",
+          "idamStatus": "ACTIVE",
+          "lastName": "bond",
+          "rolesAdd": [
+            {
+              "name": "tribunal-caseworker"
+            }
+          ],
+          "rolesDelete": [
+            {
+              "name": "caseworker"
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json; charset=UTF-8"
+        },
+        "matchingRules": {
+          "body": {
+            "$.email": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.firstName": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.idamStatus": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.lastName": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.rolesAdd": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$.rolesAdd[*].name": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.rolesDelete": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$.rolesDelete[*].name": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "method": "PUT",
+        "path": "/v1/userprofile/007"
+      },
+      "response": {
+        "body": {
+          "roleAdditionResponse": {
+            "idamMessage": "11 OK",
+            "idamStatusCode": "200"
+          },
+          "roleDeletionResponse": [
+            {
+              "idamMessage": "11 OK",
+              "idamStatusCode": "200",
+              "roleName": "caseworker"
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$.roleAdditionResponse.idamMessage": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.roleAdditionResponse.idamStatusCode": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.roleDeletionResponse": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$.roleDeletionResponse[*].idamMessage": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.roleDeletionResponse[*].idamStatusCode": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.roleDeletionResponse[*].roleName": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      }
+    },
+    {
+      "description": "valid request for profile data based on Id",
+      "providerStates": [
+        {
+          "name": "A user profile with roles get request is submitted with valid Id"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/v1/userprofile/007/roles"
+      },
+      "response": {
+        "body": {
+          "email": "james.bond@justice.gov.uk",
+          "firstName": "james",
+          "idamStatus": "Live",
+          "lastName": "bond",
+          "roles": [
+            "Secret-Agent"
+          ],
+          "userIdentifier": "007"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$.email": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.firstName": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.idamStatus": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.lastName": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.roles[0]": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.userIdentifier": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      }
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.7.3"
+    },
+    "pactSpecification": {
+      "version": "3.0.0"
+    }
+  },
+  "provider": {
+    "name": "rd_user_profile_api_service"
+  }
+}

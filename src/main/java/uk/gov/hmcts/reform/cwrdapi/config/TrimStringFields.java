@@ -1,27 +1,25 @@
 package uk.gov.hmcts.reform.cwrdapi.config;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonNode;
 import lombok.extern.slf4j.Slf4j;
-
-import java.io.IOException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ValueDeserializer;
 
 import static java.util.Objects.nonNull;
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
 @Slf4j
-public class TrimStringFields extends JsonDeserializer<Object> {
+public class TrimStringFields extends ValueDeserializer<Object> {
     @Override
     public Object deserialize(JsonParser jp, DeserializationContext dc) {
-        JsonNode node;
         try {
-            node = jp.readValueAsTree();
-            if (nonNull(node) && node.isTextual() && isNotEmpty(node.asText())) {
-                return node.asText().trim();
+            JsonNode node = jp.readValueAsTree();
+            if (nonNull(node) && node.isString() && isNotEmpty(node.asString())) {
+                return node.asString().trim();
             }
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             log.error("Exception while trimming request fields");
         }
         return null;

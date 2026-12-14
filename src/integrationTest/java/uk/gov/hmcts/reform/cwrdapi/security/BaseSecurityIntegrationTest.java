@@ -47,7 +47,7 @@ public class BaseSecurityIntegrationTest extends AuthorizationEnabledIntegration
 
         return SerenityRest.given()
                 .baseUri(testApplicationServer.getBaseUrl())
-                .headers(getHttpHeaders(issuer, expired, USER_ID, ROLE_STAFF_ADMIN));
+                .headers(getHttpHeaders(issuer, expired, USER_ID, ROLE_STAFF_ADMIN).toSingleValueMap());
 
     }
 

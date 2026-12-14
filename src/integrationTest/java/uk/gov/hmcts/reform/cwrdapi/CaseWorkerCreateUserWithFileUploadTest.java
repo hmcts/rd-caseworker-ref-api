@@ -444,8 +444,10 @@ public class CaseWorkerCreateUserWithFileUploadTest extends FileUploadTest {
         Map<String, Object> response = uploadCaseWorkerFile("Staff Data Upload With Some Empty Rows.xlsx",
             TYPE_XLSX, "200 OK", cwdAdmin);
 
+        // Jackson 3 NON_ABSENT omits null error_details (5 keys: message, message_details,
+        // http_status, headers, body). Partial-success responses that include error_details stay at 6.
         assertThat(response).contains(entry("message", REQUEST_COMPLETED_SUCCESSFULLY))
-            .contains(entry("message_details", format(RECORDS_UPLOADED, 2))).hasSize(6);
+            .contains(entry("message_details", format(RECORDS_UPLOADED, 2))).hasSize(5);
         assertThat(response.get("error_details")).isNull();
     }
 
@@ -455,7 +457,7 @@ public class CaseWorkerCreateUserWithFileUploadTest extends FileUploadTest {
             TYPE_XLSX, "200 OK", cwdAdmin);
 
         assertThat(response).contains(entry("message", REQUEST_COMPLETED_SUCCESSFULLY))
-            .contains(entry("message_details", format(RECORDS_UPLOADED, 2))).hasSize(6);
+            .contains(entry("message_details", format(RECORDS_UPLOADED, 2))).hasSize(5);
         assertThat(response.get("error_details")).isNull();
     }
 
@@ -465,7 +467,7 @@ public class CaseWorkerCreateUserWithFileUploadTest extends FileUploadTest {
             + "With Case Insensitive Email.xlsx", TYPE_XLSX, "200 OK", cwdAdmin);
 
         assertThat(response).contains(entry("message", REQUEST_COMPLETED_SUCCESSFULLY))
-            .contains(entry("message_details", format(RECORDS_UPLOADED, 1))).hasSize(6);
+            .contains(entry("message_details", format(RECORDS_UPLOADED, 1))).hasSize(5);
         assertThat((List) response.get("error_details")).isNull();
         List<CaseWorkerAudit> caseWorkerAudits = caseWorkerAuditRepository.findAll();
         assertThat(caseWorkerAudits.size()).isEqualTo(1);

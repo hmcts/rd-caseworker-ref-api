@@ -41,10 +41,14 @@ spring:
           oidc:
             client-id: ${IDAM_CLIENT_ID:microservicekey-rd-caseworker-ref-api}
             client-secret: ${CASEWORKER_REF_API_S2S_SECRET:}
+  # Boot's Jackson 3 JsonMapper owns MVC and Feign JSON. JacksonConfiguration applies the
+  # inclusion, date, enum, unknown-property, and omitted-primitive settings. Do not set
+  # spring.http.converters.preferred-json-mapper: jackson2 or spring.jackson.use-jackson2-defaults.
   jackson.date-format: yyyy-MM-dd
-  flyway.enabled: true
-  flyway.schemas: dbrdcaseworker,rdstaffreport
-  flyway.locations: classpath:db/migration
+  flyway:
+    enabled: true
+    schemas: dbrdcaseworker,rdstaffreport
+    locations: classpath:db/migration
   cache:
     cache-names: token
     caffeine:

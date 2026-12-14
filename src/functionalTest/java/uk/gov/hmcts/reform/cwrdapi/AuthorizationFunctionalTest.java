@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.Map;
 
 import static org.apache.commons.lang3.RandomStringUtils.randomAlphanumeric;
-import static org.codehaus.groovy.runtime.InvokerHelper.asList;
 import static org.springframework.http.HttpStatus.CREATED;
 import static org.springframework.http.HttpStatus.NO_CONTENT;
 import static org.springframework.http.HttpStatus.OK;
@@ -152,7 +151,7 @@ public class AuthorizationFunctionalTest {
         fetchResponse.then()
                 .assertThat()
                 .statusCode(expectedResponse);
-        return asList(fetchResponse.getBody().as(
+        return List.of(fetchResponse.getBody().as(
                 uk.gov.hmcts.reform.cwrdapi.client.domain.CaseWorkerProfile[].class));
     }
 

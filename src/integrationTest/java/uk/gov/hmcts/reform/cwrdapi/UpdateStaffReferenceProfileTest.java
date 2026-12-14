@@ -1,7 +1,5 @@
 package uk.gov.hmcts.reform.cwrdapi;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -13,6 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.json.JsonMapper;
+import uk.gov.hmcts.reform.cwrdapi.config.ApplicationJsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.controllers.request.CaseWorkerLocationRequest;
 import uk.gov.hmcts.reform.cwrdapi.controllers.request.CaseWorkerServicesRequest;
 import uk.gov.hmcts.reform.cwrdapi.controllers.request.SkillsRequest;
@@ -137,8 +137,7 @@ public class UpdateStaffReferenceProfileTest extends AuthorizationEnabledIntegra
         List<StaffAudit> staffAudits = staffAuditRepository.findAll();
 
 
-        ObjectMapper mapper = new ObjectMapper()
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+        JsonMapper mapper = ApplicationJsonMapper.create();
         String expectedData = mapper.writeValueAsString(request);
 
         JSONAssert.assertEquals(staffAudits.get(1).getRequestLog(), expectedData, JSONCompareMode.LENIENT);
@@ -172,8 +171,7 @@ public class UpdateStaffReferenceProfileTest extends AuthorizationEnabledIntegra
 
         List<StaffAudit> staffAudits = staffAuditRepository.findAll();
 
-        ObjectMapper mapper = new ObjectMapper()
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+        JsonMapper mapper = ApplicationJsonMapper.create();
         String expectedData = mapper.writeValueAsString(request);
 
         JSONAssert.assertEquals(staffAudits.get(0).getRequestLog(), expectedData, JSONCompareMode.LENIENT);
@@ -227,8 +225,7 @@ public class UpdateStaffReferenceProfileTest extends AuthorizationEnabledIntegra
 
         List<StaffAudit> staffAudits = staffAuditRepository.findAll();
 
-        ObjectMapper mapper = new ObjectMapper()
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+        JsonMapper mapper = ApplicationJsonMapper.create();
         String expectedData = mapper.writeValueAsString(request);
 
         JSONAssert.assertEquals(staffAudits.get(0).getRequestLog(), expectedData, JSONCompareMode.LENIENT);
@@ -283,8 +280,7 @@ public class UpdateStaffReferenceProfileTest extends AuthorizationEnabledIntegra
 
         List<StaffAudit> staffAudits = staffAuditRepository.findAll();
 
-        ObjectMapper mapper = new ObjectMapper()
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+        JsonMapper mapper = ApplicationJsonMapper.create();
         String expectedData = mapper.writeValueAsString(request);
 
         JSONAssert.assertEquals(staffAudits.get(0).getRequestLog(), expectedData, JSONCompareMode.LENIENT);
@@ -331,8 +327,7 @@ public class UpdateStaffReferenceProfileTest extends AuthorizationEnabledIntegra
 
         List<StaffAudit> staffAudits = staffAuditRepository.findAll();
 
-        ObjectMapper mapper = new ObjectMapper()
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+        JsonMapper mapper = ApplicationJsonMapper.create();
         String expectedData = mapper.writeValueAsString(request);
 
         JSONAssert.assertEquals(staffAudits.get(0).getRequestLog(), expectedData, JSONCompareMode.LENIENT);
@@ -407,8 +402,7 @@ public class UpdateStaffReferenceProfileTest extends AuthorizationEnabledIntegra
 
         List<StaffAudit> staffAudits = staffAuditRepository.findAll();
 
-        ObjectMapper mapper = new ObjectMapper()
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+        JsonMapper mapper = ApplicationJsonMapper.create();
         String expectedData = mapper.writeValueAsString(request);
 
         JSONAssert.assertEquals(staffAudits.get(0).getRequestLog(), expectedData, JSONCompareMode.LENIENT);

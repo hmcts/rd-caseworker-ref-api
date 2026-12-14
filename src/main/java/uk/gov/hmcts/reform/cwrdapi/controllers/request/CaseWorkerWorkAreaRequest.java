@@ -1,27 +1,25 @@
 package uk.gov.hmcts.reform.cwrdapi.controllers.request;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
+import tools.jackson.databind.annotation.JsonDeserialize;
 import uk.gov.hmcts.reform.cwrdapi.config.TrimStringFields;
 
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Builder(builderMethodName = "caseWorkerWorkAreaRequest")
 public class CaseWorkerWorkAreaRequest {
 
+    @JsonProperty("area_of_work")
     @JsonDeserialize(using = TrimStringFields.class)
     private String areaOfWork;
+    @JsonProperty("service_code")
     @JsonDeserialize(using = TrimStringFields.class)
     private String serviceCode;
-
-    @JsonCreator
-    public CaseWorkerWorkAreaRequest(@JsonProperty("area_of_work") String areaOfWork,
-                              @JsonProperty("service_code") String serviceCode) {
-        this.areaOfWork = areaOfWork;
-        this.serviceCode = serviceCode;
-    }
 }

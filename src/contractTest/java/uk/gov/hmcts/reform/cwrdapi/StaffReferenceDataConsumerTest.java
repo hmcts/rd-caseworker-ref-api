@@ -65,7 +65,7 @@ public class StaffReferenceDataConsumerTest {
         String actualResponseBody =
             SerenityRest
                 .given()
-                .headers(getHttpHeaders())
+                .headers(getHttpHeaders().toSingleValueMap())
                 .contentType(ContentType.JSON)
                 .get(mockServer.getUrl() + CW_URL + "/skill" + "?service_codes=CCA")
                 .then()
@@ -99,7 +99,7 @@ public class StaffReferenceDataConsumerTest {
         String actualResponseBody =
             SerenityRest
                 .given()
-                .headers(getHttpHeaders())
+                .headers(getHttpHeaders().toSingleValueMap())
                 .contentType(ContentType.JSON)
                 .get(mockServer.getUrl() + CW_URL + "/user-type")
                 .then()
@@ -132,7 +132,7 @@ public class StaffReferenceDataConsumerTest {
         String actualResponseBody =
             SerenityRest
                 .given()
-                .headers(getHttpHeaders())
+                .headers(getHttpHeaders().toSingleValueMap())
                 .contentType(ContentType.JSON)
                 .get(mockServer.getUrl() + CW_URL + "/job-title")
                 .then()
@@ -167,7 +167,7 @@ public class StaffReferenceDataConsumerTest {
         String actualResponseBody =
             SerenityRest
                 .given()
-                .headers(getHttpHeaders())
+                .headers(getHttpHeaders().toSingleValueMap())
                 .contentType(ContentType.JSON)
                 .get(mockServer.getUrl() + CW_URL + "/profile/search-by-id?id=123")
                 .then()

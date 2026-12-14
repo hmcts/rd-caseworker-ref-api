@@ -1,6 +1,5 @@
 package uk.gov.hmcts.reform.cwrdapi.controllers.advice;
 
-import com.fasterxml.jackson.databind.JsonMappingException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -11,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
+import tools.jackson.core.JacksonException;
 import uk.gov.hmcts.reform.cwrdapi.advice.ExcelValidationException;
 import uk.gov.hmcts.reform.cwrdapi.util.CaseWorkerConstants;
 
@@ -30,7 +30,7 @@ class ExceptionMapperTest {
     private ExceptionMapper exceptionMapper;
 
     @Mock
-    LinkedList<JsonMappingException.Reference> path = new LinkedList<>();
+    LinkedList<JacksonException.Reference> path = new LinkedList<>();
 
     @Test
     void test_handle_empty_result_exception() {
@@ -145,12 +145,12 @@ class ExceptionMapperTest {
     void test_handle_http_message_not_readable_exception() {
         HttpMessageNotReadableException httpMessageNotReadableException = mock(HttpMessageNotReadableException.class);
 
-        JsonMappingException jm = mock(JsonMappingException.class);
-        JsonMappingException.Reference rf = mock(JsonMappingException.Reference.class);
+        JacksonException jm = mock(JacksonException.class);
+        JacksonException.Reference rf = mock(JacksonException.Reference.class);
         when(httpMessageNotReadableException.getCause()).thenReturn(jm);
         when(jm.getPath()).thenReturn(Collections.unmodifiableList(path));
         when(jm.getPath().get(0)).thenReturn(rf);
-        when(jm.getPath().get(0).getFieldName()).thenReturn("field");
+        when(jm.getPath().get(0).getPropertyName()).thenReturn("field");
         ResponseEntity<Object> responseEntity = exceptionMapper
             .httpMessageNotReadableExceptionError(httpMessageNotReadableException);
 

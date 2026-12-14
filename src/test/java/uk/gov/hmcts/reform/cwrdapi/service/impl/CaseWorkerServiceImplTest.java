@@ -1,7 +1,5 @@
 package uk.gov.hmcts.reform.cwrdapi.service.impl;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import feign.Request;
 import feign.Response;
 import org.junit.jupiter.api.Assertions;
@@ -17,6 +15,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.util.ReflectionTestUtils;
+import tools.jackson.databind.json.JsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.AttributeResponse;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.Location;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.Role;
@@ -25,6 +24,7 @@ import uk.gov.hmcts.reform.cwrdapi.client.domain.ServiceRoleMapping;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.UserProfileResponse;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.UserProfileRolesResponse;
 import uk.gov.hmcts.reform.cwrdapi.client.domain.WorkArea;
+import uk.gov.hmcts.reform.cwrdapi.config.ApplicationJsonMapper;
 import uk.gov.hmcts.reform.cwrdapi.controllers.advice.ErrorResponse;
 import uk.gov.hmcts.reform.cwrdapi.controllers.advice.IdamRolesMappingException;
 import uk.gov.hmcts.reform.cwrdapi.controllers.advice.ResourceNotFoundException;
@@ -120,7 +120,7 @@ class CaseWorkerServiceImplTest {
     private UserType userType;
     private CaseWorkerProfile caseWorkerProfile;
 
-    ObjectMapper mapper = new ObjectMapper();
+    JsonMapper mapper = ApplicationJsonMapper.create();
 
     @InjectMocks
     private CaseWorkerServiceImpl caseWorkerServiceImpl;
@@ -187,7 +187,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void test_saveCwUserProfile() throws JsonProcessingException {
+    void test_saveCwUserProfile() {
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("12345678");
         userProfileCreationResponse.setIdamRegistrationResponse(1);
@@ -223,7 +223,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void test_409WhileCwUserProfileCreation() throws JsonProcessingException {
+    void test_409WhileCwUserProfileCreation() {
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("12345678");
         userProfileCreationResponse.setIdamRegistrationResponse(1);
@@ -276,7 +276,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void testSuspendCwUserProfile() throws JsonProcessingException {
+    void testSuspendCwUserProfile() {
 
         cwProfileCreationRequest.setSuspended(true);
         CaseWorkerProfile profile = new CaseWorkerProfile();
@@ -565,7 +565,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void testUpdateRole() throws JsonProcessingException {
+    void testUpdateRole() {
 
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("1");
@@ -621,7 +621,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void updateRoleFailsForInvalidResponseFromIdam_Scenario1() throws JsonProcessingException {
+    void updateRoleFailsForInvalidResponseFromIdam_Scenario1() {
 
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("1");
@@ -666,7 +666,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void updateRoleFailsForInvalidResponseFromIdam_Scenario2() throws JsonProcessingException {
+    void updateRoleFailsForInvalidResponseFromIdam_Scenario2() {
 
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("1");
@@ -723,7 +723,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void updateRoleFailsForInvalidResponseFromIdam_Scenario3() throws JsonProcessingException {
+    void updateRoleFailsForInvalidResponseFromIdam_Scenario3() {
 
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("1");
@@ -774,7 +774,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void updateRoleFailsForInvalidResponseFromIdam_Scenario4() throws JsonProcessingException {
+    void updateRoleFailsForInvalidResponseFromIdam_Scenario4() {
 
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("1");
@@ -828,7 +828,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void updateRoleFailsForInvalidResponseFromIdam_Scenario5() throws JsonProcessingException {
+    void updateRoleFailsForInvalidResponseFromIdam_Scenario5() {
 
         UserProfileCreationResponse userProfileCreationResponse = new UserProfileCreationResponse();
         userProfileCreationResponse.setIdamId("1");
@@ -901,7 +901,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void testRefreshRoleAllocationReturns200() throws JsonProcessingException {
+    void testRefreshRoleAllocationReturns200() {
         LrdOrgInfoServiceResponse lrdOrgInfoServiceResponse = new LrdOrgInfoServiceResponse();
         lrdOrgInfoServiceResponse.setServiceCode("BAA1");
         lrdOrgInfoServiceResponse.setCcdServiceName("cmc");
@@ -946,7 +946,7 @@ class CaseWorkerServiceImplTest {
 
 
     @Test
-    void testRefreshRoleAllocationWhenCrdResponseIsEmpty() throws JsonProcessingException {
+    void testRefreshRoleAllocationWhenCrdResponseIsEmpty() {
 
         LrdOrgInfoServiceResponse lrdOrgInfoServiceResponse = new LrdOrgInfoServiceResponse();
         lrdOrgInfoServiceResponse.setServiceCode("BAA1");
@@ -970,7 +970,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void testRefreshRoleAllocationWhenLrdResponseIsEmpty() throws JsonProcessingException {
+    void testRefreshRoleAllocationWhenLrdResponseIsEmpty() {
 
         String body = mapper.writeValueAsString(Collections.emptyList());
 
@@ -991,7 +991,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void testRefreshRoleAllocationWhenLrdResponseReturns400() throws JsonProcessingException {
+    void testRefreshRoleAllocationWhenLrdResponseReturns400() {
         ErrorResponse errorResponse = ErrorResponse
                 .builder()
                 .errorCode(400)
@@ -1040,7 +1040,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void testNamesMismatch_Sc1() throws JsonProcessingException {
+    void testNamesMismatch_Sc1() {
 
         UserProfileRolesResponse userProfileRolesResponse = new UserProfileRolesResponse();
         RoleAdditionResponse roleAdditionResponse = new RoleAdditionResponse();
@@ -1076,7 +1076,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void testNamesMismatch_Sc2() throws JsonProcessingException {
+    void testNamesMismatch_Sc2() {
 
         UserProfileRolesResponse userProfileRolesResponse = new UserProfileRolesResponse();
         RoleAdditionResponse roleAdditionResponse = new RoleAdditionResponse();
@@ -1108,7 +1108,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void testNamesMismatch_Sc3() throws JsonProcessingException {
+    void testNamesMismatch_Sc3() {
 
         UserProfileRolesResponse userProfileRolesResponse = new UserProfileRolesResponse();
         RoleAdditionResponse roleAdditionResponse = new RoleAdditionResponse();
@@ -1144,7 +1144,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void testNamesMismatch_Sc4() throws JsonProcessingException {
+    void testNamesMismatch_Sc4() {
 
         UserProfileRolesResponse userProfileRolesResponse = new UserProfileRolesResponse();
         RoleAdditionResponse roleAdditionResponse = new RoleAdditionResponse();
@@ -1180,7 +1180,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void testNamesMismatch_Sc5() throws JsonProcessingException {
+    void testNamesMismatch_Sc5() {
 
         UserProfileRolesResponse userProfileRolesResponse = new UserProfileRolesResponse();
         AttributeResponse attributeResponse = new AttributeResponse();
@@ -1216,7 +1216,7 @@ class CaseWorkerServiceImplTest {
     }
 
     @Test
-    void testNamesMismatch_Sc6() throws JsonProcessingException {
+    void testNamesMismatch_Sc6() {
 
         UserProfileRolesResponse userProfileRolesResponse = new UserProfileRolesResponse();
         AttributeResponse attributeResponse = new AttributeResponse();

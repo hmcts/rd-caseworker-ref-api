@@ -1,15 +1,18 @@
 package uk.gov.hmcts.reform.cwrdapi.controllers.request;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
+import tools.jackson.databind.annotation.JsonDeserialize;
 import uk.gov.hmcts.reform.cwrdapi.config.TrimStringFields;
 
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Builder(builderMethodName = "caseWorkersLocationRequest")
 public class CaseWorkerLocationRequest {
 
@@ -20,15 +23,4 @@ public class CaseWorkerLocationRequest {
     private String location;
     @JsonProperty("is_primary")
     private boolean isPrimaryFlag;
-
-    @JsonCreator
-    public CaseWorkerLocationRequest(@JsonProperty("location_id") Integer locationId,
-                              @JsonProperty("location") String location,
-                              @JsonProperty("is_primary") boolean isPrimaryFlag) {
-
-        this.locationId = locationId;
-        this.location = location;
-        this.isPrimaryFlag = isPrimaryFlag;
-    }
-
 }
