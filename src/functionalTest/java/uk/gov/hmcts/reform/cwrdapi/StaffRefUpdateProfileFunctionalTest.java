@@ -1,6 +1,7 @@
 package uk.gov.hmcts.reform.cwrdapi;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.annotations.WithTag;
@@ -460,8 +461,7 @@ class StaffRefUpdateProfileFunctionalTest extends AuthorizationFunctionalTest {
     @Test
     @ToggleEnable(mapKey = UPDATE_STAFF_PROFILE, withFeature = true)
     @ExtendWith(FeatureToggleConditionExtension.class)
-    void createStaffProfileDifferentThanUserPresentInIdam() throws JsonProcessingException {
-
+    void createStaffProfileDifferentThanUserPresentInIdam() {
         StaffProfileCreationRequest staffRequest = caseWorkerApiClient
                 .createStaffProfileCreationRequest();
         //Step 1: create user in IDM for active status
@@ -472,22 +472,21 @@ class StaffRefUpdateProfileFunctionalTest extends AuthorizationFunctionalTest {
         staffRequest.setFirstName(staffRequest.getFirstName() + "updated");
         staffRequest.setLastName(staffRequest.getLastName() + "updated");
         Response response = caseWorkerApiClient.createStaffUserProfileWithOutIdm(staffRequest);
+        response.then().contentType(ContentType.JSON);
+        StaffProfileCreationResponse staffProfileCreationResponse = response.as(StaffProfileCreationResponse.class);
+        String cwId = staffProfileCreationResponse.getCaseWorkerId();
+        assertThat(cwId).isNotBlank();
 
         staffRequest.setFirstName(staffRequest.getFirstName() + "updated");
         staffRequest.setLastName(staffRequest.getLastName() + "updated");
-
-        response = caseWorkerApiClient.updateStaffUserProfile(staffRequest);
-
-        assertThat(response).isNotNull();
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK.value());
-
-        StaffProfileCreationResponse staffProfileCreationResponse =
-                response.getBody().as(StaffProfileCreationResponse.class);
+        Response updateResponse = caseWorkerApiClient.updateStaffUserProfile(staffRequest);
+        assertThat(updateResponse.asString()).as("Staff profile update response body").isNotBlank();
+        updateResponse.then().contentType(ContentType.JSON);
+        assertEquals(cwId, updateResponse.as(StaffProfileCreationResponse.class).getCaseWorkerId());
 
         String caseWorkerIds = staffProfileCreationResponse.getCaseWorkerId();
         assertNotNull(caseWorkerIds);
 
-        String cwId = staffProfileCreationResponse.getCaseWorkerId();
         //Step 4: Retrieve the user in SRD
         Response fetchResponse = caseWorkerApiClient.getMultipleAuthHeadersInternal(ROLE_CWD_SYSTEM_USER)
                 .body(UserRequest.builder().userIds(List.of(cwId)).build())
@@ -503,7 +502,6 @@ class StaffRefUpdateProfileFunctionalTest extends AuthorizationFunctionalTest {
         assertEquals(1, fetchedList.size());
         uk.gov.hmcts.reform.cwrdapi.client.domain.CaseWorkerProfile caseWorkerProfile =
                 fetchedList.get(0);
-
 
         // validate SRD user and IDM user are same
         var idamResponse = getIdamResponse(cwId);
