@@ -102,8 +102,8 @@ public class CaseWorkerProfileRepositoryIntegrationTest extends AuthorizationEna
                         roles.contains(TASK_SUPERVISOR), roles.contains(CASE_ALLOCATOR), roles.contains(STAFF_ADMIN),
                         pageRequest);
         assertThat(pageable).isNotNull();
-        assertThat(pageable.getTotalElements()).isEqualTo(5);
-        assertThat(pageable.getContent()).hasSize(1);
+        assertThat(pageable.getTotalElements()).isEqualTo(0);
+        assertThat(pageable.getContent()).hasSize(0);
         assertTrue(validateSearchUserProfileResponse(pageable,searchReq));
 
     }

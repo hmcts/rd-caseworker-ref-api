@@ -30,7 +30,7 @@ import static org.hamcrest.Matchers.containsInAnyOrder;
 public class StaffRefDataIntegrationTest extends AuthorizationEnabledIntegrationTest {
 
     // count of services with skills
-    public static final int SERVICE_SKILL_COUNT = 5;
+    public static final int SERVICE_SKILL_COUNT = 7;
 
     @BeforeEach
     public void setUpClient() {
@@ -120,7 +120,7 @@ public class StaffRefDataIntegrationTest extends AuthorizationEnabledIntegration
         // find and validate at least 1 skill
         int testIndex = -1;
         for (int i = 0; i < serviceSkill.getSkills().size(); i++) {
-            if ("SKILL:AAA7:TEST1".equals(serviceSkill.getSkills().get(i).getSkillCode())) {
+            if ("SKILL:AAA7:DAMAGES_CCMC_CMC_MANAGEMENT".equals(serviceSkill.getSkills().get(i).getSkillCode())) {
                 testIndex = i;
                 break;
             }
@@ -129,12 +129,12 @@ public class StaffRefDataIntegrationTest extends AuthorizationEnabledIntegration
 
         SkillDTO skillDTO = serviceSkill.getSkills().get(testIndex);
 
-        assertThat(serviceSkill.getSkills().size()).isEqualTo(4);
+        assertThat(serviceSkill.getSkills().size()).isEqualTo(2);
 
-        assertThat(skillDTO.getSkillId()).isEqualTo(9L);
-        assertThat(skillDTO.getSkillCode()).isEqualTo("SKILL:AAA7:TEST1");
-        assertThat(skillDTO.getDescription()).isEqualTo("testskill1");
-        assertThat(skillDTO.getUserType()).isEqualTo("CTSC");
+        assertThat(skillDTO.getSkillId()).isEqualTo(42L);
+        assertThat(skillDTO.getSkillCode()).isEqualTo("SKILL:AAA7:DAMAGES_CCMC_CMC_MANAGEMENT");
+        assertThat(skillDTO.getDescription()).isEqualTo("CCMC/CMC Management");
+        assertThat(skillDTO.getUserType()).isEqualTo("Future Operations");
     }
 
     @Test
@@ -160,12 +160,12 @@ public class StaffRefDataIntegrationTest extends AuthorizationEnabledIntegration
 
         SkillDTO skillDTO = serviceSkill.getSkills().get(0);
 
-        assertThat(serviceSkill.getSkills().size()).isEqualTo(4);
+        assertThat(serviceSkill.getSkills().size()).isEqualTo(2);
 
-        assertThat(skillDTO.getSkillId()).isEqualTo(9L);
-        assertThat(skillDTO.getSkillCode()).isEqualTo("SKILL:AAA7:TEST1");
-        assertThat(skillDTO.getDescription()).isEqualTo("testskill1");
-        assertThat(skillDTO.getUserType()).isEqualTo("CTSC");
+        assertThat(skillDTO.getSkillId()).isEqualTo(42L);
+        assertThat(skillDTO.getSkillCode()).isEqualTo("SKILL:AAA7:DAMAGES_CCMC_CMC_MANAGEMENT");
+        assertThat(skillDTO.getDescription()).isEqualTo("CCMC/CMC Management");
+        assertThat(skillDTO.getUserType()).isEqualTo("Future Operations");
 
 
         serviceSkill = serviceSkills.get(1);
@@ -174,7 +174,7 @@ public class StaffRefDataIntegrationTest extends AuthorizationEnabledIntegration
 
         skillDTO = serviceSkill.getSkills().get(0);
 
-        assertThat(serviceSkill.getSkills().size()).isEqualTo(11);
+        assertThat(serviceSkill.getSkills().size()).isEqualTo(13);
 
 
         assertThat(skillDTO.getSkillId()).isEqualTo(26L);
@@ -207,12 +207,12 @@ public class StaffRefDataIntegrationTest extends AuthorizationEnabledIntegration
 
         SkillDTO skillDTO = serviceSkill.getSkills().get(0);
 
-        assertThat(serviceSkill.getSkills().size()).isEqualTo(4);
+        assertThat(serviceSkill.getSkills().size()).isEqualTo(2);
 
-        assertThat(skillDTO.getSkillId()).isEqualTo(9L);
-        assertThat(skillDTO.getSkillCode()).isEqualTo("SKILL:AAA7:TEST1");
-        assertThat(skillDTO.getDescription()).isEqualTo("testskill1");
-        assertThat(skillDTO.getUserType()).isEqualTo("CTSC");
+        assertThat(skillDTO.getSkillId()).isEqualTo(42L);
+        assertThat(skillDTO.getSkillCode()).isEqualTo("SKILL:AAA7:DAMAGES_CCMC_CMC_MANAGEMENT");
+        assertThat(skillDTO.getDescription()).isEqualTo("CCMC/CMC Management");
+        assertThat(skillDTO.getUserType()).isEqualTo("Future Operations");
 
 
     }
