@@ -523,13 +523,13 @@ public class UpdateStaffReferenceProfileTest extends AuthorizationEnabledIntegra
 
         SkillsRequest skillsRequest = SkillsRequest
                 .skillsRequest()
-                .skillId(1)
+                .skillId(26)
                 .description("training")
                 .build();
 
         SkillsRequest skillsRequest2 = SkillsRequest
                 .skillsRequest()
-                .skillId(1)
+                .skillId(26)
                 .description("training2")
                 .build();
 
@@ -589,7 +589,7 @@ public class UpdateStaffReferenceProfileTest extends AuthorizationEnabledIntegra
         assertThat(caseWorkerProfile.getCaseWorkerWorkAreas().get(0).getServiceCode()).isEqualTo("ABA1");
 
         assertThat(caseWorkerProfile.getCaseWorkerSkills()).hasSize(1);
-        assertThat(caseWorkerProfile.getCaseWorkerSkills().get(0).getSkillId()).isEqualTo(9);
+        assertThat(caseWorkerProfile.getCaseWorkerSkills().get(0).getSkillId()).isEqualTo(26);
 
         List<StaffAudit> staffAudits = staffAuditRepository.findAll();
 

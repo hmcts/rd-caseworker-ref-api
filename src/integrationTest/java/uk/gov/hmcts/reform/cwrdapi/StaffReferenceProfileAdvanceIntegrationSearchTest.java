@@ -89,7 +89,7 @@ public class StaffReferenceProfileAdvanceIntegrationSearchTest extends Authoriza
         createCaseWorkerProfiles();
 
         String searchString = "serviceCode=ABA1&location=12345&userType=1&jobTitle=2&role="
-                + "task supervisor,case allocator,staff administrator&skill=9";
+                + "task supervisor,case allocator,staff administrator&skill=26";
         String path = "/profile/search?";
         CaseWorkerReferenceDataClient.setBearerToken(EMPTY);
         ResponseEntity<List<SearchStaffUserResponse>> response = caseworkerReferenceDataClient
@@ -109,7 +109,7 @@ public class StaffReferenceProfileAdvanceIntegrationSearchTest extends Authoriza
                 .userType("1")
                 .jobTitle("2")
                 .role("task supervisor,case allocators,staff administrator")
-                .skill("9")
+                .skill("26")
                 .build();
         assertTrue(validateSearchUserProfileResponse(response, searchReq));
     }
@@ -121,7 +121,7 @@ public class StaffReferenceProfileAdvanceIntegrationSearchTest extends Authoriza
 
 
         String searchString = "serviceCode=ABA1&location=12345&userType=1&jobTitle=2&role="
-                + "task supervisor,case allocator,staff administrator&skill=9";
+                + "task supervisor,case allocator,staff administrator&skill=26";
         String path = "/profile/search?";
         CaseWorkerReferenceDataClient.setBearerToken(EMPTY);
         ResponseEntity<List<SearchStaffUserResponse>> response = caseworkerReferenceDataClient
@@ -140,7 +140,7 @@ public class StaffReferenceProfileAdvanceIntegrationSearchTest extends Authoriza
                 .userType("1")
                 .jobTitle("2")
                 .role("task supervisor,case allocator,staff administrator")
-                .skill("9")
+                .skill("26")
                 .build();
         assertTrue(validateSearchUserProfileResponse(response, searchReq));
     }
@@ -325,7 +325,7 @@ public class StaffReferenceProfileAdvanceIntegrationSearchTest extends Authoriza
         createCaseWorkerProfiles();
 
 
-        String searchString = "skill=9";
+        String searchString = "skill=26";
         String path = "/profile/search?";
         CaseWorkerReferenceDataClient.setBearerToken(EMPTY);
         ResponseEntity<List<SearchStaffUserResponse>> response = caseworkerReferenceDataClient
@@ -339,7 +339,7 @@ public class StaffReferenceProfileAdvanceIntegrationSearchTest extends Authoriza
         List<SearchStaffUserResponse> searchStaffUserResponse = response.getBody();
         assertThat(searchStaffUserResponse).isNotNull().hasSize(1);
         searchReq = SearchRequest.builder()
-                .skill("9")
+                .skill("26")
                 .build();
         assertTrue(validateSearchUserProfileResponse(response, searchReq));
     }
