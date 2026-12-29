@@ -18,6 +18,7 @@ spring:
     show-sql: false
     properties:
       hibernate:
+        default_schema: dbrdcaseworker
         order_updates: true
         order_inserts: true
         jdbc:
@@ -42,6 +43,7 @@ spring:
             client-secret: ${CASEWORKER_REF_API_S2S_SECRET:}
   jackson.date-format: yyyy-MM-dd
   flyway.enabled: true
+  flyway.schemas: dbrdcaseworker,rdstaffreport
   flyway.cleanDisabled: false
   flyway.locations: classpath:db/migration
 
@@ -54,7 +56,9 @@ spring:
     properties:
       charSet: UTF-8
     hikari:
-      data-source-properties: stringtype=unspecified
+      data-source-properties:
+        stringtype: unspecified
+        currentSchema: dbrdcaseworker,rdstaffreport
     tomcat:
       max-active: 10
       max-idle: 10

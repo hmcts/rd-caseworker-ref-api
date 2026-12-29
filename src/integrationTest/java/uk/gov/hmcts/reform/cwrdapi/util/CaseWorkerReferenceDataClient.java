@@ -679,9 +679,9 @@ public class CaseWorkerReferenceDataClient {
     private List<SkillsRequest> getSkillsRequest() {
         return ImmutableList.of(SkillsRequest
                 .skillsRequest()
-                .skillId(9)
-                .skillCode("1")
-                .description("testskill1")
+                .skillId(26)
+                .skillCode("SKILL:ABA5:CHECKAPPLICATIONC100")
+                .description("Check application C100")
                 .build());
     }
 
